@@ -555,7 +555,7 @@ function entrar(){
     if(yo!==turno)return;
     intento++;
     if(!P.dentro&&(porque==="peer-unavailable"||(intento>=3&&!wifiDe))){fallaEntrada(porque);return}
-    if(!P.dentro&&wifiDe&&!dlg.open) panelWifi();
+    if(wifiDe&&!dlg.open&&(!P.dentro||(intento===3&&!P.fin))) panelWifi();
     cierraRed();const t=turno;ponRed("mal","Reconectando…");
     reloj=setTimeout(()=>t===turno&&P&&entrar(),Math.min(1000*intento,4000));
   };
@@ -583,6 +583,7 @@ function recibe(m){
     ponRed("bien","Conectado");salva();
     clearTimeout(esperaWifi);
     if(primera){dlg.close();irJuego();setTimeout(ofreceWifi,1200)}
+    else if(dlg.open&&dlg.dataset.fuera) dlg.close();
   }else if(m.q==="cartas"&&Array.isArray(m.cs)){
     pidiendo=false;
     const seca=P.pos>=P.mano.length;
@@ -636,7 +637,7 @@ document.addEventListener("visibilitychange",()=>{
     else if(sala.disconnected) try{sala.reconnect()}catch{}
   }
 });
-addEventListener("pagehide",()=>{salva()});
+addEventListener("pagehide",()=>{if(P&&!(P.modo==="entra"&&!P.dentro))salva()});
 
 /* ---------- wifi ---------- */
 // Vive aparte de la partida (P) a propósito: P se guarda y parte de ella se envía; esto no.
@@ -763,12 +764,13 @@ async function ofreceWifi(){
   P.ofrecido=true;salva();panelWifi();
 }
 function panelWifi(){
-  const w=wifiDe, dentro=P.dentro;
+  const w=wifiDe, dentro=!!(P.dentro&&enlace&&enlace.open);
   const copia=w.c&&h("button",{class:"boton",type:"button",on:{click:async()=>{
     try{await navigator.clipboard.writeText(w.c);copia.textContent="Contraseña copiada";if(abre){copia.classList.add("linea");abre.classList.remove("linea")}}
     catch{copia.textContent="Mantén pulsada la contraseña para copiarla"}
   }}},"Copiar la contraseña");
   const abre=MOVIL==="android"&&h("a",{class:"boton linea",href:"intent:#Intent;action=android.settings.WIFI_SETTINGS;end"},"Abrir ajustes");
+  dlg.dataset.fuera=dentro?"":"1";
   dialogo(...[
     h("h2",{},dentro?"Ya estás dentro":"Únete a este wifi"),
     h("p",{style:"margin-bottom:14px"},dentro?"Estás jugando con tus datos y puedes seguir así. Si lo prefieres, pásate al wifi de la partida."
@@ -777,7 +779,7 @@ function panelWifi(){
     w.c&&h("p",{class:"ayuda",style:"margin-bottom:14px"},MOVIL==="iphone"?"Cópiala, abre Ajustes, Wi-Fi, toca la red y pégala.":"Cópiala, abre los ajustes de wifi, toca la red y pégala."),
     h("div",{class:"pila"},copia,abre,
       dentro?h("button",{class:"texto",type:"button",on:{click:cerrarDlg}},"Seguir con mis datos")
-        :h("button",{class:"texto",type:"button",on:{click:()=>{const c=P.codigo;cierraRed();clearTimeout(esperaWifi);P=null;cerrarDlg();irUnirse(c)}}},"Cancelar"))
+        :h("button",{class:"texto",type:"button",on:{click:()=>{if(P.dentro){cerrarDlg();return}const c=P.codigo;cierraRed();clearTimeout(esperaWifi);P=null;cerrarDlg();irUnirse(c)}}},P.dentro?"Cerrar":"Cancelar"))
   ].filter(Boolean));
 }
 
@@ -803,7 +805,7 @@ function mesa(k){
 function pon(...x){app.replaceChildren(h("main",{class:"pantalla"},...x));scrollTo(0,0)}
 function dialogo(...x){dlg.replaceChildren(...x);if(!dlg.open)dlg.showModal()}
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener("close",()=>{dlg.replaceChildren();if(!document.hidden)marcaPaso(null)});
+dlg.addEventListener("close",()=>{dlg.replaceChildren();delete dlg.dataset.fuera;if(!document.hidden)marcaPaso(null)});
 const cerrarDlg=()=>dlg.close();
 function pregunta(titulo,texto,si,f){
   dialogo(h("h2",{},titulo),h("p",{style:"margin-bottom:20px"},texto),
@@ -886,6 +888,7 @@ function irSuelto(){
     err,h("button",{class:"boton",type:"submit"},"Empezar")));
 }
 function volver(v){
+  if(v.modo==="entra"&&!v.dentro){guardar(".partida",null);irUnirse(v.codigo);return}
   P=v;pestana=v.modo==="lleva"?"marcador":"carta";intento=0;P.jugadores.forEach(j=>{if(!j.yo)j.on=v.modo==="lleva"?false:j.on});
   irJuego();pantallaEncendida();
   if(v.modo==="lleva"){abrirSala(false);if(hayPaso())invitar(true)} else if(v.modo==="entra"){P.dentro=true;entrar()} else ponRed("bien","Sin conectar");
