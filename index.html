@@ -93,7 +93,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 
 /* ---------- formularios ---------- */
 label{display:grid;gap:6px;font-weight:700}
-input[type=text],input[type=number]{
+input[type=text],input[type=number],input[type=password]{
   width:100%;min-height:56px;padding:10px 14px;border-radius:8px;border:2px solid var(--tinta);
   background:#fff;color:var(--tinta);font-size:20px;font-weight:400;
 }
@@ -154,9 +154,17 @@ dialog h2{margin-bottom:12px}
 .qr{width:100%;max-width:250px;margin:4px auto 0;display:block}
 .qr svg{display:block;width:100%;height:auto}
 .grande{font:800 62px/1 Sansita,Georgia,serif;letter-spacing:.06em;text-align:center}
-.dentro{font-size:16px;text-align:center}
+.dentro{font-size:16px;text-align:center;overflow-wrap:anywhere}
+.pasos{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--tinta);margin:0 0 16px}
+.pasos button{min-height:48px;font-weight:700;border-bottom:6px solid transparent}
+.pasos button[aria-selected=true]{border-color:var(--tinta)}
+.desplegable summary{min-height:44px;padding:10px 4px;font-weight:700;cursor:pointer}
+.desplegable .pila{gap:18px;padding-top:8px}
+.con-ver{position:relative;display:block}
+.con-ver input{padding-right:84px}
+.con-ver button{position:absolute;right:6px;top:6px;height:44px;padding:0 14px;font-weight:700;color:var(--tinta)}
 
-@media (max-height:700px){.abanico{min-height:180px}.hueco{min-height:200px}}
+@media (max-height:700px){.abanico{min-height:180px}.hueco{min-height:200px}.qr{max-width:200px}.grande{font-size:50px}dialog{padding:18px 20px}dialog h2{font-size:28px;margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -326,6 +334,9 @@ Juegos del recreo
    - Los demás se conectan a él directamente desde el navegador (WebRTC).
      Un servicio público (PeerJS) solo los presenta al principio.
    - Las cartas salen de cartas.txt.
+   - El wifi (opcional) solo sirve para dibujar un código QR en la pantalla
+     de quien crea la partida. No se manda a ningún sitio, tampoco a los
+     demás móviles, y se borra al terminar.
    ===================================================================== */
 
 const COLORES=["#C0272D","#1F4FA3","#1B7A43","#6B2C91","#A84A08","#0B6E78","#B8246B","#7A5C00","#47506A","#5A3A22"];
@@ -601,6 +612,37 @@ document.addEventListener("visibilitychange",()=>{
 });
 addEventListener("pagehide",()=>{salva()});
 
+/* ---------- wifi ---------- */
+// Vive aparte de la partida (P) a propósito: P se guarda y parte de ella se envía; esto no.
+// sessionStorage: aguanta una recarga, pero desaparece al cerrar la pestaña.
+let wifi=null;
+try{wifi=JSON.parse(sessionStorage.getItem(CLAVE+".wifi"))}catch{}
+function ponWifi(w){
+  wifi=w;
+  try{w?sessionStorage.setItem(CLAVE+".wifi",JSON.stringify(w)):sessionStorage.removeItem(CLAVE+".wifi")}catch{}
+}
+const puedeWifi=()=>window.isSecureContext;
+// Formato que entienden las cámaras de Android y iPhone para ofrecer "Conectarse a la red"
+function textoWifi(w){const e=x=>x.replace(/([\\;,":])/g,"\\$1");return `WIFI:T:WPA;S:${e(w.r)};P:${e(w.c)};;`}
+function camposWifi(){
+  const r=h("input",{type:"text",name:"wifi-red",autocomplete:"username",autocapitalize:"off",autocorrect:"off",spellcheck:"false",value:wifi?wifi.r:""});
+  const c=h("input",{type:"password",name:"wifi-clave",autocomplete:"current-password",value:wifi?wifi.c:""});
+  const ver=h("button",{type:"button","aria-label":"Ver la contraseña",on:{click:()=>{const v=c.type==="password";c.type=v?"text":"password";ver.textContent=v?"Ocultar":"Ver";ver.setAttribute("aria-label",(v?"Ocultar":"Ver")+" la contraseña")}}},"Ver");
+  return {r,c,
+    nodos:[h("label",{},"Nombre del wifi",r,h("span",{class:"ayuda"},"Igual que sale en los ajustes, con sus mayúsculas.")),
+      h("label",{},"Contraseña del wifi",h("span",{class:"con-ver"},c,ver)),
+      h("p",{class:"ayuda"},"Solo se usa para dibujar un código QR en esta pantalla. No se envía a ningún sitio y se borra al terminar la partida.")],
+    lee(){            // {w} si vale, {error} si no; w es null si está vacío
+      const red=r.value.trim(),cla=c.value,mal=(e,i)=>{i.focus();return {error:e}};
+      if(!red&&!cla) return {w:null};
+      if(!red) return mal("Falta el nombre del wifi.",r);
+      if(new TextEncoder().encode(red).length>32) return mal("Ese nombre de wifi es demasiado largo. Cópialo tal cual sale en los ajustes.",r);
+      if(!cla) return mal("Falta la contraseña del wifi.",c);
+      if(cla.length<8||cla.length>64) return mal("Revisa la contraseña: las de wifi tienen entre 8 y 63 caracteres.",c);
+      return {w:{r:red,c:cla}};
+    }};
+}
+
 /* ---------- piezas ---------- */
 const color=k=>COLORES[((k%COLORES.length)+COLORES.length)%COLORES.length];
 const pinta=k=>h("div",{class:"pinta","aria-hidden":"true"},Array.from({length:(k%8)+1},()=>h("i")));
@@ -652,9 +694,12 @@ function tomaNombre(){const i=document.getElementById("nombre"),n=limpiaNombre(i
 
 function irCrear(){
   mesa(null);
-  const err=h("p",{class:"aviso",hidden:true}), b=h("button",{class:"boton",type:"submit"},"Crear partida");
+  const err=h("p",{class:"aviso",hidden:true,role:"alert"}), b=h("button",{class:"boton",type:"submit"},"Crear partida");
+  ponWifi(null);const cw=camposWifi(), det=h("details",{class:"desplegable"},h("summary",{},"Compartir también el wifi (opcional)"),h("div",{class:"pila"},cw.nodos));
   pon(atras(),h("form",{class:"pila",style:"gap:20px",on:{submit:async e=>{
       e.preventDefault();const n=tomaNombre();if(!n)return;
+      if(cw.r.value||cw.c.value) det.open=true;
+      const lw=cw.lee();if(lw.error){err.hidden=false;err.textContent=lw.error;return}
       b.disabled=true;b.textContent="Abriendo la sala…";err.hidden=true;
       P={modo:"lleva",codigo:codigoNuevo(),token:clave(16),nombre:n,jugadores:[{id:miId,n,p:0,yo:true}],mano:[],pos:0,vista:false,siguiente:0};
       rellenar();
@@ -665,11 +710,11 @@ function irCrear(){
       const ok=await abrirSala(true);
       if(hecho)return;
       if(!ok){falla();return}
-      hecho=true;clearTimeout(t);salva();pantallaEncendida();pestana="marcador";irJuego();invitar(true);
+      hecho=true;clearTimeout(t);ponWifi(lw.w);salva();pantallaEncendida();pestana="marcador";irJuego();invitar(true);
     }}},
     h("h2",{},"Crear partida"),
     h("p",{},"Este móvil llevará el marcador. Déjalo con la página abierta y la pantalla encendida mientras jugáis."),
-    h("label",{},"Tu nombre",campoNombre()),err,b));
+    h("label",{},"Tu nombre",campoNombre()),puedeWifi()&&det,err,b));
 }
 function irUnirse(cod,error){
   mesa(null);
@@ -714,7 +759,7 @@ function salir(){
   const f=()=>{
     if(P&&P.modo==="lleva") cables.forEach(c=>manda(c,{q:"fin"}));
     if(P&&P.modo==="entra") manda(enlace,{q:"adios"});
-    P=null;guardar(".partida",null);history.replaceState(null,"",location.pathname);
+    P=null;guardar(".partida",null);ponWifi(null);history.replaceState(null,"",location.pathname);
     setTimeout(cierraRed,250);if(despierta){despierta.release().catch(()=>{});despierta=null}
     irInicio();
   };
@@ -813,19 +858,50 @@ function anadir(){
   n.focus();
 }
 function enlaceInvitar(){return location.origin+location.pathname+"?p="+P.codigo}
-function invitar(primera){
-  const web=/^https?:$/.test(location.protocol), hijos=[h("h2",{},"Invitar")];
-  if(web){
-    const q=qrcode(0,"M");q.addData(enlaceInvitar());q.make();
-    const d=h("div",{class:"qr",role:"img","aria-label":"Código QR para unirse a la partida "+P.codigo});
-    d.innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});
-    hijos.push(h("p",{},"Que apunten aquí con la cámara del móvil."),d,h("p",{class:"dentro",style:"margin-top:4px"},"O que entren en la página y escriban"));
-  }else hijos.push(h("p",{},"Que abran el juego en su móvil y escriban este código:"));
+function dibujaQR(texto,etiqueta){
+  qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];   // para nombres con ñ o tildes
+  const q=qrcode(0,"M");q.addData(texto);q.make();
+  const d=h("div",{class:"qr",role:"img","aria-label":etiqueta});
+  d.innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});
+  return d;
+}
+function invitar(primera,paso){
+  const web=/^https?:$/.test(location.protocol), lleva=P.modo==="lleva", con=lleva&&wifi&&puedeWifi();
+  if(!con) paso="juego"; else paso=paso||"wifi";
+  const hijos=[h("h2",{},"Invitar")];
+  if(con){
+    const t=(id,txt)=>h("button",{type:"button",role:"tab","aria-selected":String(paso===id),on:{click:()=>invitar(primera,id)}},txt);
+    hijos.push(h("div",{class:"pasos",role:"tablist"},t("wifi","1. Wifi"),t("juego","2. Partida")));
+  }
+  if(paso==="wifi"){
+    hijos.push(h("p",{},"Que apunten aquí con la cámara del móvil y acepten conectarse."),
+      dibujaQR(textoWifi(wifi),"Código QR para conectarse al wifi "+wifi.r),
+      h("p",{class:"dentro",style:"margin:4px 0 18px"},"Red: "+wifi.r),
+      h("div",{class:"pila"},
+        h("button",{class:"boton",on:{click:()=>invitar(primera,"juego")}},"Ya tienen wifi"),
+        h("button",{class:"texto",on:{click:()=>editaWifi(primera)}},"Cambiar o quitar el wifi")));
+    dialogo(...hijos);dlg.scrollTop=0;return;
+  }
+  if(web) hijos.push(h("p",{},"Que apunten aquí con la cámara del móvil."),dibujaQR(enlaceInvitar(),"Código QR para unirse a la partida "+P.codigo),
+    h("p",{class:"dentro",style:"margin-top:4px"},"O con este código:"));
+  else hijos.push(h("p",{},"Que abran el juego en su móvil y escriban este código:"));
   hijos.push(h("p",{class:"grande",style:"margin:8px 0 12px"},P.codigo),h("p",{class:"dentro",id:"invitados","aria-live":"polite",style:"margin-bottom:18px"}));
   hijos.push(h("div",{class:"pila"},
     h("button",{class:"boton",on:{click:()=>{cerrarDlg();if(primera){pestana="carta";irJuego()}}}},primera?"Empezar a jugar":"Listo"),
-    web&&navigator.share&&h("button",{class:"boton linea",on:{click:()=>navigator.share({title:"Mentirol",text:"Únete a la partida "+P.codigo,url:enlaceInvitar()}).catch(()=>{})}},"Enviar el enlace")));
-  dialogo(...hijos);pintaInvitados();
+    web&&navigator.share&&h("button",{class:"boton linea",on:{click:()=>navigator.share({title:"Mentirol",text:"Únete a la partida "+P.codigo,url:enlaceInvitar()}).catch(()=>{})}},"Enviar el enlace"),
+    lleva&&!con&&puedeWifi()&&h("button",{class:"texto",on:{click:()=>editaWifi(primera)}},"Compartir también el wifi")));
+  dialogo(...hijos);dlg.scrollTop=0;pintaInvitados();
+}
+function editaWifi(primera){
+  const cw=camposWifi(), err=h("p",{class:"aviso",hidden:true,role:"alert"}), habia=!!wifi;
+  dialogo(h("h2",{},"Compartir el wifi"),h("form",{class:"pila",style:"gap:18px",on:{submit:e=>{
+      e.preventDefault();const l=cw.lee();
+      if(l.error||!l.w){err.hidden=false;err.textContent=l.error||"Escribe el nombre y la contraseña del wifi.";return}
+      ponWifi(l.w);invitar(primera,"wifi");
+    }}},cw.nodos,err,
+    h("div",{class:"pila"},h("button",{class:"boton",type:"submit"},"Crear el QR del wifi"),
+      habia&&h("button",{class:"boton linea",type:"button",on:{click:()=>{ponWifi(null);invitar(primera)}}},"Quitar el wifi"),
+      h("button",{class:"texto",type:"button",on:{click:()=>invitar(primera)}},"Cancelar"))));
 }
 function pintaInvitados(){
   const p=document.getElementById("invitados");if(!p||!P)return;
