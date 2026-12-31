@@ -361,6 +361,9 @@ dialog .grande{font-size:42px;margin:4px 0 10px!important}
 .cats button[aria-pressed=true]::before{content:"✓";background:var(--tinta);color:#fff;display:grid;place-items:center;font-size:16px;line-height:1}
 .cats button[aria-pressed=false]{font-weight:400}
 .cats button:disabled{opacity:1}
+.dos{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.dos .boton{padding-left:14px;padding-right:14px}
+@media (max-width:345px){.cabeza{grid-template-columns:1fr 38px}.marcador{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)}.lado{gap:0 5px;padding:4px 3px 4px 4px}.lado.dcha{padding:4px 4px 4px 3px}.lado b{min-width:29px;padding:0 2px;font-size:22px}.lado span{font-size:12.5px}.lado small{font-size:11px;letter-spacing:-.2px}.centro strong{font-size:20px}.centro{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -545,18 +548,31 @@ function cambiaCarta(J){
   if(J.fin) J.fin=Math.max(J.fin,plazo(MINIMO_TRAS_CAMBIO));
   return true;
 }
+/* Las trolas se dicen en voz alta o se escriben: lo decide cada equipo en su turno (cfg.faroleo es lo que se propone
+   de entrada). Escritas, las tres salen con la misma pinta (mayúscula, comillas y punto final), para que
+   la verdad no se note por cómo está puesta. */
+const pule=t=>{
+  t=String(t||"").replace(/\s+/g," ").trim().replace(/["“”]([^"“”]+)["“”]/g,"«$1»").replace(/^[^\p{L}\p{N}]*\p{Ll}/u,x=>x.toUpperCase());
+  return !t||/[.!?…][»)]*$/.test(t)?t:t.replace(/[,;:\s]+$/,"")+".";
+};
+// Qué les pasa a las trolas escritas: "" si valen, "falta" si no están las dos, "igual" si coinciden entre sí o con la verdad
+function pegaTrolas(verdad,falsas){
+  const k=x=>pule(x).toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}\p{Extended_Pictographic}]/gu,""), [a,b]=[0,1].map(i=>k(falsas[i]));
+  return !a||!b?"falta":a===b||a===k(verdad)||b===k(verdad)?"igual":"";
+}
+const escritas=J=>!!J.falsas[0];
 function trolasListas(J,falsas){
   if(J.fase!=="inventar") return false;
-  if(J.cfg.faroleo==="escrito"){
-    const f=[0,1].map(i=>String(falsas&&falsas[i]||"").replace(/\s+/g," ").trim().slice(0,140));
-    if(!f[0]||!f[1]) return false;
-    J.falsas=f;J.fase="votar";J.fin=plazo(J.cfg.tVot);
-  }else{J.fase="leer";J.fin=0}
+  const f=[0,1].map(i=>String(falsas&&falsas[i]||"").trim().slice(0,140));
+  if(f[0]||f[1]){
+    if(pegaTrolas(J.carta.r,f)) return false;
+    J.falsas=f.map(pule);J.fase="votar";J.fin=plazo(J.cfg.tVot);
+  }else{J.falsas=["",""];J.fase="leer";J.fin=0}
   return true;
 }
 function mueveVerdad(J,k){ if(J.fase!=="leer"||![0,1,2].includes(k)) return false;J.verdad=k;return true }
 function aVotar(J){ if(J.fase!=="leer") return false;J.fase="votar";J.fin=plazo(J.cfg.tVot);return true }
-const opciones=J=>{const f=J.falsas.slice();return [0,1,2].map(i=>i===J.verdad?J.carta.r:f.shift())};
+const opciones=J=>{const f=J.falsas.slice();return [0,1,2].map(i=>i===J.verdad?pule(J.carta.r):f.shift())};
 
 function vota(J,votos){
   if(J.fase!=="votar") return false;
@@ -591,7 +607,7 @@ function suma(J,e,p,cambios){
 }
 function destapa(J){
   const f=farolero(J), vs=votantes(J).map(v=>({...v,op:J.votos[v.id],ac:J.votos[v.id]===J.verdad}));
-  const res={f,verdad:J.verdad,vs,ops:J.cfg.faroleo==="escrito"?opciones(J):null,id:J.carta.id};
+  const res={f,verdad:J.verdad,vs,ops:escritas(J)?opciones(J):null,id:J.carta.id};
   vs.filter(v=>v.tipo==="rival").forEach(v=>{if(v.ac)J.eq[v.eqs[0]].ac++;else J.eq[f].en++});
   if(J.cfg.modo==="mesa"){
     const ac=vs.filter(v=>v.ac), pican=vs.length-ac.length, p={};
@@ -737,7 +753,7 @@ function vista(yo,host){
   if(v.soyF&&(J.fase==="inventar"||J.fase==="leer")) v.priv={c:c.c,p:c.p,r:c.r,verdad:J.verdad,cambios:J.cambios,libres:gratisQuedan(J),coste:costeCambio(J)};
   if(J.fase==="leer"||J.fase==="votar") v.pub={c:c.c,p:c.p};
   if(J.fase==="votar"){
-    if(J.cfg.faroleo==="escrito") v.ops=opciones(J);
+    if(escritas(J)) v.ops=opciones(J);
     v.votan=votantes(J).map(x=>({...x,ya:x.id in J.votos,
       mio:x.eqs.includes(yo)||(host&&x.eqs.some(lleva)&&x.eqs.every(e=>!con(e)||P.sin.includes(e)))}));
     // La grada con voto único se pone de acuerdo entre sus móviles; el rival no ve nada de esto.
@@ -1256,7 +1272,7 @@ function reglas(primera){
   dialogo(h("h2",{},"Cómo se juega"),h("div",{class:"reglas"},
     h("div",{},h("h3",{},"El turno"),h("ol",{},
       li("Un equipo ve en secreto una pregunta y su respuesta verdadera."),
-      li("Se inventa dos respuestas falsas y lee las tres."),
+      li("Se inventa dos falsas y enseña las tres mezcladas: en voz alta o escritas en el móvil."),
       li(mesaAb?"Los demás equipos eligen cuál es la verdadera.":"El rival elige cuál es la verdadera. Luego, al revés."))),
     mesaAb?h("div",{},h("h3",{},"Los puntos"),h("ul",{},li("Acertar da 2 puntos, o 3 si solo acierta un equipo."),li("Quien farolea gana 1 por cada equipo que pica, y 1 más si pican todos.")))
       :h("div",{},h("h3",{},"Los puntos"),h("ul",{},li("Solo acierta un equipo: 3 puntos para él."),li("Aciertan los dos o fallan los dos: 1 cada uno."))),
@@ -1299,7 +1315,6 @@ function bloquesAjustes(c,N,dibuja){
     c[k]?fila(h("small",{},`Entre ${min} y ${max} segundos`),null,pasito(c[k],min,max,15,x=>x+" s",x=>c[k]=x,t)):null);
   const liga=c.modo!=="mesa"||N<3;
   const det=h("details",{class:"mas-ajustes",open:!!c.abierto,on:{toggle:()=>c.abierto=det.open}},h("summary",{},"Más ajustes"),h("div",{},
-    h("div",{style:"display:grid;gap:8px"},h("span",{style:"font-weight:700"},"Las trolas"),elige([["oral","Se dicen en voz alta"],["escrito","Se escriben y se barajan"]],c.faroleo,v=>c.faroleo=v)),
     tiempo("Tiempo para inventar","tInv",30,120,60),
     tiempo("Tiempo para responder","tVot",15,90,45),
     liga&&N>2&&h("div",{style:"display:grid;gap:8px"},h("span",{style:"font-weight:700"},"La grada"),elige([["unico","Un voto entre todos"],["secreto","Voto secreto"],["no","No vota"]],c.grada,v=>c.grada=v)),
@@ -1315,6 +1330,8 @@ function bloquesAjustes(c,N,dibuja){
   return [
     h("div",{class:"bloque"},h("h3",{},"Modo"),elige([["liga","Liga"],["mesa","Mesa abierta",N<3]],liga?"liga":"mesa",v=>c.modo=v),
       h("p",{class:"ayuda"},liga?"Un equipo contra otro, con clasificación."+(N<3?" La mesa abierta necesita 3 equipos.":""):"Un equipo farolea y responden todos los demás.")),
+    h("div",{class:"bloque"},h("h3",{},"Las trolas"),elige([["oral","En voz alta"],["escrito","Escritas"]],c.faroleo,v=>c.faroleo=v),
+      h("p",{class:"ayuda"},"Cada equipo puede cambiarlo en su turno.")),
     h("div",{class:"bloque"},h("h3",{},"Duración"),
       N>2&&elige([[1,"1 vuelta"],[2,"2 vueltas"],["n","A medida"]],c.vueltas,v=>c.vueltas=v),
       c.vueltas==="n"||N<3?fila(liga?"Encuentros":"Turnos",null,pasito(c.n,1,40,1,String,x=>c.n=x,"encuentros"))
@@ -1507,15 +1524,15 @@ function pinta(fuerza){
   if(L.k!==V.k){L={k:V.k,falsas:["",""],sel:null,filas:{},vez:0};avisado=false}
   const escena=ESCENAS[P.fin?"final":V.fase]();
   // No se vuelve a dibujar si nada ha cambiado: así no se pierde lo que se está escribiendo.
-  const firma=JSON.stringify({...V,queda:0,fin:!!P.fin});
+  const firma=JSON.stringify({...V,queda:0,fin:!!P.fin,...(V.fase==="inventar"&&V.soyF?{con:0,sin:0}:{})});
   if(!fuerza&&firma===pinta.firma&&document.querySelector(".escena")){pintaRed();return}
   pinta.firma=firma;
-  const foco=document.activeElement&&document.activeElement.id, sc=scrollY, entra=ultimaClave!==V.k;ultimaClave=V.k;
+  const act=document.activeElement, foco=act&&act.id, cursor=act&&act.tagName==="TEXTAREA"?[act.selectionStart,act.selectionEnd]:null, sc=scrollY, entra=ultimaClave!==V.k;ultimaClave=V.k;
   const fin=P.fin||V.fase==="final", pri=fin?clasificacion(V.eq,V.modo):null;mesa(fin?(pri[1]&&pri[1].pos===1||!pri[0]?null:pri[0].i):V.fase==="sala"?null:V.f);
   app.replaceChildren(h("main",{class:"pantalla"},V.fase!=="final"&&V.fase!=="sala"&&!P.fin?cabecera():null,V.fase!=="final"?soy():null,
     h("p",{class:"corte",id:"corte",role:"status",hidden:true}),h("div",{class:"relevo",id:"relevo",role:"alert",hidden:true}),h("p",{class:"corte tiempo",id:"tiempo",role:"alert",hidden:true},V.fase==="votar"?"¡Tiempo! Hay que responder ya.":"¡Tiempo! Con lo que tengáis."),h("section",{class:"escena"+(entra?" entra":"")},escena.flat().filter(Boolean))));
   scrollTo(0,entra?0:sc);
-  if(foco){const e=document.getElementById(foco);if(e)e.focus({preventScroll:true})}
+  if(foco){const e=document.getElementById(foco);if(e){e.focus({preventScroll:true});if(cursor&&e.setSelectionRange)e.setSelectionRange(...cursor)}}
   pintaReloj();pintaRed();
 }
 const redibuja=()=>pinta(true);
@@ -1564,18 +1581,24 @@ const ESCENAS={
       pie(sinMovil(),deshacer())];
   },
   inventar(){
-    if(!V.soyF) return [h("h2",{class:"titular",style:cs(V.f)},"Inventando trolas",h("em",{},nom(V.f))),h("p",{class:"nota"},"En nada leerán una pregunta con tres respuestas, y solo una es verdad. "+aviso_()),V.i>0||V.s>0?h("div",{class:"hoja"},tablaClasi()):null,
+    if(!V.soyF) return [h("h2",{class:"titular",style:cs(V.f)},"Inventando trolas",h("em",{},nom(V.f))),h("p",{class:"nota"},"En nada saldrá una pregunta con tres respuestas, y solo una es verdad. "+aviso_()),V.i>0||V.s>0?h("div",{class:"hoja"},tablaClasi()):null,
       pie(sinMovil())];
-    const c=V.priv, esc=V.cfg.faroleo==="escrito", gratis=c.coste===0;
-    const listo=h("button",{class:"boton",type:"button",on:{click:()=>haz("listas",{falsas:L.falsas})}},esc?"Barajar y enseñar":"Ya las tenemos");
-    const mira=()=>listo.disabled=esc&&!L.falsas.every(x=>x.trim());
-    const campo=i=>h("textarea",{id:"trola"+i,rows:2,maxlength:140,placeholder:i?"La otra trola":"Una trola","aria-label":"Trola "+(i+1),autocomplete:"off",on:{input:e=>{L.falsas[i]=e.target.value;mira()}}});
-    const t=esc?[campo(0),campo(1)]:[];t.forEach((x,i)=>x.value=L.falsas[i]);mira();
+    const c=V.priv, esc=P.esc??V.cfg.faroleo==="escrito", gratis=c.coste===0;
     const pts=plural(c.coste,"punto","puntos");
     const cambia=()=>gratis?haz("cambiar"):pregunta("Cambiar cuesta "+pts,c.coste>1?"Ya habéis cambiado mucho en esta vuelta: cada cambio más os cuesta 2 puntos.":"Ya habéis gastado los cambios gratis de esta vuelta.","Cambiar y perder "+pts,()=>haz("cambiar"));
+    const otra=boton(gratis?`Cambiar de tarjeta (${c.libres} gratis)`:`Cambiar de tarjeta (−${pts})`,cambia,"texto");
+    // Se recuerda en este móvil para los turnos siguientes
+    const modo=x=>{P.esc=x;salva();redibuja();const t=x&&document.getElementById("trola0");if(t){t.focus({preventScroll:true});t.scrollIntoView({block:"center"})}};
+    if(!esc) return [tarjeta(V.f,c,cajaVerdad(c.r,"La verdad")),h("p",{class:"nota"},"Inventad dos respuestas falsas que cuelen. Podéis escribirlas aquí o decirlas en voz alta."),
+      pie(h("div",{class:"dos"},boton("Escribirlas",()=>modo(true),"boton linea"),boton("Ya las tenemos",()=>haz("listas"))),otra)];
+    const listo=boton("Barajar y enseñar",()=>haz("listas",{falsas:L.falsas})), igual=h("p",{class:"ayuda",role:"status",style:"font-weight:700"});
+    const mira=()=>{const p=pegaTrolas(c.r,L.falsas);listo.disabled=!!p;igual.hidden=p!=="igual";igual.textContent=p==="igual"?"Las tres respuestas tienen que ser distintas.":""};
+    const campo=i=>h("textarea",{id:"trola"+i,rows:2,maxlength:140,placeholder:i?"La otra trola":"Una trola","aria-label":"Trola "+(i+1),autocomplete:"off",enterkeyhint:i?"done":"next",
+      on:{input:e=>{L.falsas[i]=e.target.value;mira()},keydown:e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();i?e.target.blur():t[1].focus()}}}});
+    const t=[campo(0),campo(1)];t.forEach((x,i)=>x.value=L.falsas[i]);mira();
     return [tarjeta(V.f,c,cajaVerdad(c.r,"La verdad")),
-      esc?h("div",{class:"pila",style:"gap:8px"},t):h("p",{class:"nota"},"Inventad dos respuestas falsas que cuelen."),
-      (esc?(...x)=>h("div",{class:"pie suelto"},...x):pie)(listo,boton(gratis?`Cambiar de tarjeta (${c.libres} gratis)`:`Cambiar de tarjeta (−${pts})`,cambia,"texto"))];
+      h("div",{class:"pila",style:"gap:8px"},t,igual,h("p",{class:"ayuda"},"Se barajan con la verdad y salen las tres. La mayúscula y el punto se ponen solos.")),
+      h("div",{class:"pie suelto"},listo,h("div",{class:"en-fila"},boton("Mejor en voz alta",()=>modo(false),"texto"),otra))];
   },
   leer(){
     if(!V.soyF) return [h("h2",{class:"titular",style:cs(V.f)},"Escuchad a",h("em",{},nom(V.f))),tarjeta(V.f,V.pub),h("p",{class:"nota"},"Van a leer tres respuestas. Quedaos con el número de la que creáis verdadera"+(papel()?": luego lo marcáis aquí.":"."))];
