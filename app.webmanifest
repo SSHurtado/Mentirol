@@ -12,10 +12,11 @@
   "theme_color": "#F5B800",
   "categories": ["games", "entertainment"],
   "icons": [
-    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "iconos/icono-lleno-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "iconos/icono-lleno-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "iconos/mentirol-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/mentirol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/mentirol-lleno-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "iconos/mentirol-lleno-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "iconos/mentirol-tinta-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
   ],
   "screenshots": [
     { "src": "iconos/pantalla-1.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Inicio" },

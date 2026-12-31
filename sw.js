@@ -1,7 +1,7 @@
 /* Guarda una copia de Mentirol para que se abra sin conexión.
    Con conexión manda siempre la red, así que nadie se queda en una versión vieja. */
-const CAJA = "mentirol-1", BASE = new URL("./", self.location).href, ESPERA = 4000;
-const COSAS = ["./", "tarjetas.json", "app.webmanifest", "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-iphone.png"];
+const CAJA = "mentirol-2", BASE = new URL("./", self.location).href, ESPERA = 4000;
+const COSAS = ["./", "tarjetas.json", "app.webmanifest", "iconos/mentirol-192.png", "iconos/mentirol-512.png", "iconos/mentirol-iphone.png"];
 const pide = x => new Request(new URL(x, BASE), { cache: "no-cache" });
 
 self.addEventListener("install", e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(COSAS.map(pide))).then(() => self.skipWaiting())));
