@@ -570,6 +570,21 @@ dialog .opina button[aria-pressed=true]{background:var(--tinta);color:#fff}
 @media (max-height:700px){.quien{height:122px;width:130px}.hizo{font-size:23px}.puntos{font-size:38px}.marca-si,.marca-no{width:44px;height:44px}.su-tarjeta{min-height:38px}.mitad strong{margin-top:3px}}
 /* que el marcador no lo chive antes de tiempo */
 .pantalla:has(.escena.entra .duelo) .lado :is(small,b){animation:asoma .3s ease-out 1.3s both}
+/* nombre del equipo en los resultados */
+.mitad{padding-top:0}
+.mitad strong,.mitad strong:first-of-type{align-self:stretch;margin:0 -6px 4px;padding:6px 6px 8px;display:grid;place-content:center;background:#fff;color:var(--c);font:800 29px/.98 Sansita,Georgia,serif;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.mitad strong.largo{font-size:24px}
+.dos-lineas .mitad strong{min-height:70px}
+.muchos .mitad strong{font-size:23px;min-height:0;padding:5px 5px 7px}
+.muchos .mitad strong.largo{font-size:19px}
+.puesto{width:96px}
+.puesto b{font:800 18px/1.02 Sansita,Georgia,serif}
+.primero{width:200px}
+.cima .primero b{font-size:32px}
+@media (max-height:700px){.quien{height:112px;width:122px}.mitad strong{margin-bottom:0}.mitad .det,.mitad .puntos:last-of-type{margin-bottom:6px}.mitad{padding-bottom:9px}}
+@media (max-width:345px){.mitad strong,.mitad strong:first-of-type{font-size:25px}.mitad strong.largo{font-size:21px}.muchos .mitad strong{font-size:20px}}
+.barra .soy{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+.barra .soy b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1563,6 +1578,7 @@ const boton=(txt,f,clase="boton",mas={})=>h("button",{class:clase,type:"button",
 // Dibujos de línea, en una caja de 24×24
 const ICONOS={
   mas:"M12 5V19M5 12H19", qr:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500M20 14v2.500M14 20h2.500M17.500 17.500h2.500v2.500",
+  teclado:"M4 6h16a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 18H4a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 4 6zM6.800 10v.1M10.300 10v.1M13.800 10v.1M17.300 10v.1M8 14h8",
   movil:"M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2",
   duda:"M8.300 9a3.700 3.700 0 1 1 5.300 3.300c-1.100.6-1.600 1.200-1.600 2.400M12 18.800v.1", baja:"M5 20h14M12 4v11M7 10.500l5 5 5-5",
   cambia:"M5 10a7.500 7.500 0 0 1 13-3.500L20 9M20 4v5h-5M19 14a7.500 7.500 0 0 1-13 3.500L4 15M4 20v-5h5", atras:"M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3",
@@ -1585,10 +1601,11 @@ const muneco=(estado,e,clase="")=>{const s=h("span",{class:"muneco m-"+estado+" 
 // Minicartas que caen cuando se gana
 const confeti=e=>h("div",{class:"confeti","aria-hidden":"true"},Array.from({length:30},(_,i)=>h("i",{style:`left:${(i*37+azar(9))%100}%;background:${[color(e),"#fff","#F5B800","#14264A"][i%4]};animation-delay:${(1.1+azar(12)/10).toFixed(1)}s;animation-duration:${(1.9+azar(14)/10).toFixed(1)}s;--g:${azar(2)?"":"-"}${300+azar(500)}deg`})));
 /* Un resultado de dos: la pantalla partida por la mitad, cada una con su muñeco. x={e, gana:1|0|-1, ok:true|false|null, txt, pts, det, mas} */
+const nombreG=(e,tope=11)=>h("strong",{class:nom(e).length>tope?"largo":""},nom(e));
 function duelo(...lados){
-  return h("div",{class:"duelo"},lados.map((x,i)=>h("div",{class:"mitad "+(x.gana>0?"gana":x.gana<0?"pierde":"tablas")+(i?" der":""),style:cs(x.e)},h("i",{class:"rayos"}),
+  return h("div",{class:"duelo"+(lados.some(x=>nom(x.e).length>9)?" dos-lineas":"")},lados.map((x,i)=>h("div",{class:"mitad "+(x.gana>0?"gana":x.gana<0?"pierde":"tablas")+(i?" der":""),style:cs(x.e)},h("i",{class:"rayos"}),nombreG(x.e),
     h("div",{class:"quien"},muneco("normal",x.e,"antes"),muneco(x.gana>0?"feliz":x.gana<0?"triste":"igual",x.e,"luego"),x.ok==null?null:h("b",{class:"marca-"+(x.ok?"si":"no")},ico(x.ok?"si":"no"))),
-    h("strong",{},nom(x.e)),h("span",{class:"hizo"},x.txt),x.pts==null?null:h("span",{class:"puntos"},signo(x.pts)),x.det&&x.det.length?h("small",{class:"det"},x.det.map(t=>h("span",{},t))):null,x.mas)));
+    h("span",{class:"hizo"},x.txt),x.pts==null?null:h("span",{class:"puntos"},signo(x.pts)),x.det&&x.det.length?h("small",{class:"det"},x.det.map(t=>h("span",{},t))):null,x.mas)));
 }
 function pregunta(titulo,texto,si,f){
   dialogo(h("h2",{},titulo),h("p",{style:"margin-bottom:20px"},texto),
@@ -1697,7 +1714,7 @@ function irInicio(){
     h("div",{class:"pila"},
       sigue&&botonI("sigue","Seguir la partida",()=>volver(v)),
       botonI("mas","Nueva partida",nueva,"boton"+(sigue?" linea":"")),
-      h("div",{class:"fichas-b dos-f"},botonI("qr","Unirme con un código",()=>irUnirse(""),"ficha"),botonI("movil","Un solo móvil",()=>irSolo(),"ficha"))));
+      h("div",{class:"fichas-b dos-f"},botonI("teclado","Unirme con un código",()=>irUnirse(""),"ficha"),botonI("movil","Un solo móvil",()=>irSolo(),"ficha"))));
   pintaInstalar();
   if(!leer(".visto")){guardar(".visto",1);reglas(true)}
 }
@@ -2117,7 +2134,7 @@ const ESCENAS={
     const mia=mio&&mio.tipo==="grada"?h("p",{class:"vosotros "+(mio.ac?"bien":"mal")},ico(mio.ac?"si":"no"),"Vosotros, en la grada, habéis "+(mio.ac?"acertado.":"picado.")):null;
     if(!liga){
       const titulo=V.yo===V.f&&!V.solo?pican?`¡Han picado ${pican} de ${riv.length}!`:"¡Os han pillado!":mio&&!V.solo?mio.ac?"¡Habéis acertado!":"Habéis picado":pican===riv.length?"¡Ha colado a todos!":pican?`Han picado ${pican} de ${riv.length}`:"¡Pillados!";
-      const tile=(e,gana,ok,txt)=>h("div",{class:"mitad "+(gana>0?"gana":gana<0?"pierde":"tablas"),style:cs(e)},h("i",{class:"rayos"}),h("div",{class:"quien"},muneco("normal",e,"antes"),muneco(gana>0?"feliz":gana<0?"triste":"igual",e,"luego"),ok==null?null:h("b",{class:"marca-"+(ok?"si":"no")},ico(ok?"si":"no"))),h("strong",{},nom(e)),h("span",{class:"hizo"},txt),h("span",{class:"puntos"},signo(r.p[e]||0)));
+      const tile=(e,gana,ok,txt)=>h("div",{class:"mitad "+(gana>0?"gana":gana<0?"pierde":"tablas"),style:cs(e)},h("i",{class:"rayos"}),nombreG(e),h("div",{class:"quien"},muneco("normal",e,"antes"),muneco(gana>0?"feliz":gana<0?"triste":"igual",e,"luego"),ok==null?null:h("b",{class:"marca-"+(ok?"si":"no")},ico(ok?"si":"no"))),h("span",{class:"hizo"},txt),h("span",{class:"puntos"},signo(r.p[e]||0)));
       return [h("h2",{class:"sello corto"},titulo),h("div",{class:"duelo muchos"},tile(V.f,pican*2>riv.length?1:pican?0:-1,null,"Farolean"+(r.cambios?" ("+r.cambios+" por cambios)":"")),riv.map(v=>tile(v.eqs[0],v.ac?1:-1,v.ac,v.ac?"Aciertan":"Pican"))),
         foto,cajaOpina(r.id,V.op),sigue(ultimo?"Ver el final":"Ahora farolean "+nom(prox.f))];
     }
