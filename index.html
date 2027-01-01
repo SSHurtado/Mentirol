@@ -428,7 +428,7 @@ dialog .grande{font-size:42px;margin:4px 0 10px!important}
    ===================================================================== */
 // Ideas para quien no sepa cómo llamarse; no son equipos que ya existan
 const NOMBRES=["Los Trolas","Las Patrañas","Los Camelos","Las Bolas","Los Cuentistas","Las Milongas","Los Embusteros","Las Filfas","Los Faroleros","Las Trápalas"];
-const AJUSTES={modo:"liga",vueltas:1,n:4,faroleo:"oral",tInv:60,tVot:45,grada:"secreto",pases:2,negativos:false,sinCat:[],aLaVez:false};
+const AJUSTES={modo:"liga",vueltas:1,n:4,faroleo:"oral",tInv:60,tVot:45,grada:"secreto",pases:2,negativos:false,sinCat:[],aLaVez:true};
 /* Cambiar de tarjeta no tiene tope, pero sale cada vez más caro. En cada vuelta, un equipo
    tiene los gratis, luego BARATOS a 1 punto, y a partir de ahí todos a 2. */
 const BARATOS=2, MINIMO_TRAS_CAMBIO=30;
@@ -1496,7 +1496,9 @@ const atras=()=>boton("Volver",irInicio,"texto atras");
 /* ---------- configuración ---------- */
 const ajustesGuardados=()=>{
   const g=leer(".config")||{}, c={...g.cfg};
-  if(!(g.v>=2)) delete c.grada;                  // antes lo normal era un voto entre todos; ahora, el secreto
+  // Lo que viene de serie ha cambiado: lo guardado antes no cuenta como elegido
+  if(!(g.v>=2)) delete c.grada;                  // ahora, voto secreto
+  if(!(g.v>=3)) delete c.aLaVez;                 // ahora, los dos equipos a la vez
   return {...AJUSTES,...c};
 };
 // Modo, duración y demás. Cambia c y llama a dibuja() para volver a pintarse.
@@ -1526,8 +1528,8 @@ function bloquesAjustes(c,N,dibuja,varios){
   return [
     h("div",{class:"bloque"},h("h3",{},"Modo"),elige([["liga","Liga"],["mesa","Mesa abierta",N<3]],liga?"liga":"mesa",v=>c.modo=v),
       h("p",{class:"ayuda"},liga?"Un equipo contra otro, con clasificación."+(N<3?" La mesa abierta necesita 3 equipos.":""):"Un equipo farolea y responden todos los demás.")),
-    varios&&liga?h("div",{class:"bloque"},h("h3",{},"Cada encuentro"),elige([["no","Por turnos"],["si","Los dos a la vez"]],c.aLaVez?"si":"no",v=>c.aLaVez=v==="si"),
-      h("p",{class:"ayuda"},c.aLaVez?"Los dos equipos escriben sus trolas al mismo tiempo y luego se responden a la vez. Cada uno, en su móvil.":"Uno farolea y el otro responde. Luego, al revés.")):null,
+    varios&&liga?h("div",{class:"bloque"},h("h3",{},"Cada encuentro"),elige([["si","Los dos a la vez"],["no","Por turnos"]],c.aLaVez?"si":"no",v=>c.aLaVez=v==="si"),
+      h("p",{class:"ayuda"},c.aLaVez?"Los dos equipos escriben sus trolas al mismo tiempo y luego se responden a la vez, cada uno en su móvil. Si comparten móvil, van por turnos.":"Uno farolea y el otro responde. Luego, al revés.")):null,
     varios&&liga&&c.aLaVez?null:h("div",{class:"bloque"},h("h3",{},"Las trolas"),elige([["oral","En voz alta"],["escrito","Escritas"]],c.faroleo,v=>c.faroleo=v),
       h("p",{class:"ayuda"},"Cada equipo puede cambiarlo en su turno.")),
     h("div",{class:"bloque"},h("h3",{},"Duración"),
@@ -1536,7 +1538,7 @@ function bloquesAjustes(c,N,dibuja,varios){
         :h("p",{class:"ayuda"},duracion(c,N)+(liga?", todos contra todos.":"."))),
     h("div",{class:"bloque",style:"margin-bottom:16px;gap:2px"},cats,det)].filter(Boolean);
 }
-const guardaAjustes=c=>{delete c.abierto;delete c.abiertas;guardar(".config",{v:2,cfg:c})};
+const guardaAjustes=c=>{delete c.abierto;delete c.abiertas;guardar(".config",{v:3,cfg:c})};
 const creaJ=(ns,c)=>nuevaPartida(ns,ns.length===2?{...c,vueltas:"n"}:c);
 
 // Todos con un solo móvil: aquí sí hay que escribir los equipos a mano
