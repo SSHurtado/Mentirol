@@ -395,6 +395,181 @@ dialog .grande{font-size:42px;margin:4px 0 10px!important}
 .asi h3{font:800 21px/1.1 Sansita,Georgia,serif}
 .asi>.ayuda{margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){.dibujo .crece{transition:none}}
+
+/* ===== iconos y botones con sitio propio ===== */
+.ico{display:inline-grid;place-items:center;flex:none;width:24px;height:24px}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.boton.con-ico{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;line-height:1.15}
+.boton.con-ico .ico{width:25px;height:25px}
+/* chapa: botón pequeño que vive arriba */
+.chapa{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 11px;border-radius:22px;background:#fff;color:var(--tinta);font-weight:700;font-size:15.5px;box-shadow:0 2px 0 rgba(20,38,74,.28);white-space:nowrap}
+.chapa:active{transform:translateY(2px);box-shadow:none}
+.chapa .ico{width:22px;height:22px}
+.chapa[hidden]{display:none}
+.arriba{display:flex;justify-content:space-between;margin:2px 0 8px}
+.instalar{background:var(--tinta);color:#fff}
+.instalar path{stroke-dasharray:none}
+.instalar .ico{animation:baja 1.1s ease-in-out 1.2s 3}
+@keyframes baja{0%,100%{transform:none}45%{transform:translateY(4px)}70%{transform:translateY(-2px)}}
+/* ficha: botón cuadrado, el icono encima del texto */
+.fichas-b{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.fichas-b.dos-f{grid-template-columns:1fr 1fr;gap:12px}
+.ficha{display:grid;justify-items:center;align-content:center;gap:6px;min-height:82px;padding:10px 6px;border-radius:12px;background:#fff;color:var(--tinta);font-weight:700;font-size:14.5px;line-height:1.15;text-align:center;box-shadow:0 2px 0 rgba(20,38,74,.28)}
+.ficha:active{transform:translateY(2px);box-shadow:none}
+.ficha .ico{width:29px;height:29px}
+.dos-f .ficha{font-size:16px;min-height:88px}
+.dos-f .ficha .ico{width:32px;height:32px}
+.dos .alto{flex-direction:column;gap:2px;font-size:14.5px;padding:6px 12px;min-width:78px}
+.dos .alto .ico{width:22px;height:22px}
+.pie .boton.linea{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-6px 0 10px;min-height:28px}
+.barra .soy{margin:0}
+.deshacer{min-height:36px;font-size:14px;padding:0 12px 0 9px;margin-right:-8px}
+.deshacer .ico{width:19px;height:19px}
+.menu{background:#fff;color:var(--tinta);border-radius:12px}
+.menu .ico{width:27px;height:27px}
+.cabeza{margin:0 -11px 12px -6px;grid-template-columns:1fr 46px}
+.menu-lista .op{display:flex;align-items:center;gap:13px;justify-content:flex-start;text-align:left}
+.menu-lista .op .ico{width:25px;height:25px}
+.menu-lista.aparte{margin:6px 0 16px;display:grid;gap:8px}
+.menu-lista.aparte .op{border:0;border-radius:10px;padding:0 14px;min-height:54px;font-weight:700}
+.op.acaba{background:#FFE9A8;color:var(--tinta)}
+.op.cierra{background:#FBE3E1;color:#9E1B14}
+.sala .editar{display:grid;place-items:center;min-width:44px;padding:0;margin-right:-6px}
+.sala .editar .ico{width:21px;height:21px}
+.presenta{display:flex;align-items:center;gap:6px;background:#fff;color:var(--c);border-radius:14px;padding:2px 14px 2px 0;font:800 30px/1.02 Sansita,Georgia,serif;overflow-wrap:anywhere}
+.presenta .muneco{width:96px;height:92px;flex:none}
+/* cambiar, en la esquina de la tarjeta */
+.tope{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cambia{display:flex;align-items:center;gap:7px;flex:none;min-height:44px;margin:-4px -7px 0 0;padding:4px 11px 4px 8px;border-radius:10px;background:var(--oro);color:var(--tinta);font-weight:700;font-size:14.5px;line-height:1.1;text-align:left;box-shadow:0 2px 0 rgba(20,38,74,.3)}
+.cambia b{display:block;font-size:12.5px;font-weight:400}
+.cambia.cuesta{background:#FBE3E1}
+.cambia.cuesta b{color:#9E1B14;font-weight:700}
+.cambia:active{transform:translateY(2px);box-shadow:none}
+.cambia:active .ico{transform:rotate(180deg)}
+.cambia .ico{transition:transform .25s}
+.opina button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px}
+.opina .ico{width:23px;height:23px}
+.dlg .opina,dialog .opina{margin:14px 0 18px}
+dialog .dijeron{margin-top:10px;box-shadow:inset 0 0 0 1.5px #D5DAE4}
+dialog .opina button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.tarjeta.fija{box-shadow:inset 0 0 0 1.5px #D5DAE4}
+
+/* ===== muñecos y resultados ===== */
+.muneco{display:block}
+.muneco svg{display:block;width:100%;height:100%;overflow:visible}
+.muneco g{transform-box:view-box;transform-origin:0 0}
+.m-feliz .cuerpo{animation:salta .62s cubic-bezier(.3,0,.6,1) infinite alternate}
+.m-feliz .bi{transform-origin:-66px 14px;animation:saluda .31s ease-in-out infinite alternate}
+.m-feliz .bd{transform-origin:66px 14px;animation:saluda .31s ease-in-out infinite alternate-reverse}
+.m-feliz .nariz{transform-origin:6px 6px;animation:menea .62s ease-in-out infinite alternate}
+.m-triste .tronco{transform-origin:0 118px;animation:suspira 2.6s ease-in-out infinite}
+.m-triste .nariz{transform-origin:6px 6px;animation:cuelga 2.6s ease-in-out infinite}
+.m-triste .lagrima{animation:llora 2.1s ease-in infinite}
+.m-igual .tronco{transform-origin:0 118px;animation:duda 2.4s ease-in-out infinite alternate}
+.m-normal .nariz{transform-origin:6px 6px;animation:olisquea 1.3s ease-in-out infinite alternate}
+@keyframes salta{from{transform:translateY(4px) scale(1.03,.96)}to{transform:translateY(-15px)}}
+@keyframes saluda{from{transform:rotate(-9deg)}to{transform:rotate(10deg)}}
+@keyframes menea{from{transform:rotate(5deg)}to{transform:rotate(-7deg) scaleX(1.07)}}
+@keyframes suspira{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-3deg) translateY(3px) scale(1.01,.985)}}
+@keyframes cuelga{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+@keyframes llora{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}75%{opacity:1}100%{transform:translateY(52px);opacity:0}}
+@keyframes duda{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes olisquea{from{transform:rotate(3deg)}to{transform:rotate(-4deg)}}
+
+/* la pantalla partida: cada mitad, un equipo */
+.duelo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border:4px solid #fff;border-radius:18px;overflow:hidden;margin:0 -8px}
+.mitad{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--c);color:#fff;text-align:center;padding:6px 6px 12px;overflow:hidden;min-width:0;isolation:isolate}
+.mitad>*{position:relative;z-index:2}
+.mitad .rayos{position:absolute;z-index:0;inset:-60%;display:none;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 15deg,transparent 15deg 30deg)}
+.gana .rayos{display:block;animation:gira 16s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.mitad::after{content:"";position:absolute;inset:0;z-index:1;background:#0B1428;opacity:0}
+.pierde::after{opacity:.66}
+.pierde .luego{filter:saturate(.45) brightness(.72)}
+.quien{width:min(100%,156px);height:150px}
+.quien .muneco{position:absolute;inset:0}
+.espejo{display:block;width:100%;height:100%}
+.der .quien .espejo{transform:scaleX(-1)}
+.quien .antes{visibility:hidden}
+.marca-si,.marca-no{position:absolute;right:4px;bottom:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:4px solid #fff;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.der .marca-si,.der .marca-no{right:auto;left:4px}
+.marca-si{background:#1E9A50}.marca-no{background:#D5281E}
+.marca-si .ico,.marca-no .ico{width:30px;height:30px}
+.marca-si svg,.marca-no svg{stroke-width:4}
+.mitad strong{font-size:16px;line-height:1.1;overflow-wrap:anywhere;margin-top:6px}
+.hizo{font:800 25px/1.05 Sansita,Georgia,serif;margin-top:3px}
+.puntos{font:800 46px/1 Sansita,Georgia,serif;font-variant-numeric:lining-nums;margin-top:4px}
+.det{display:grid;font-size:13.5px;line-height:1.3;margin-top:2px}
+.su-tarjeta{display:inline-flex;align-items:center;gap:6px;min-height:42px;margin-top:10px;padding:0 13px 0 10px;border-radius:21px;background:#fff;color:var(--tinta);font-weight:700;font-size:14.5px}
+.su-tarjeta .ico{width:20px;height:20px}
+.mitad .su-tarjeta{margin-top:auto}
+.mitad .det,.mitad .puntos:last-of-type{margin-bottom:10px}
+.frase-r{font-size:18px;line-height:1.25;margin-top:-6px;text-wrap:balance}
+.vosotros{display:flex;align-items:center;gap:10px;background:#fff;color:#14693A;border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.2}
+.vosotros.mal{color:#B3261E}
+.dijeron .fue{gap:6px}.dijeron .fue.bien{color:#14693A}.dijeron .fue.mal{color:#B3261E}
+.fue .ico{width:19px;height:19px}.fue svg{stroke-width:3.6}
+.muchos .quien{height:106px;width:112px}
+.muchos .marca-si,.muchos .marca-no{width:38px;height:38px;border-width:3px;right:0}
+.muchos .marca-si .ico,.muchos .marca-no .ico{width:22px;height:22px}
+.muchos .hizo{font-size:19px}.muchos .puntos{font-size:32px}
+.muchos .mitad:last-child:nth-child(odd){grid-column:1/3}
+
+/* el final: los ganadores arriba, los demás detrás */
+.podio{display:grid;gap:10px;justify-items:center}
+.cima,.resto{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px}
+.puesto{display:grid;justify-items:center;text-align:center;line-height:1.15;width:88px}
+.puesto .muneco{width:84px;height:84px}
+.puesto b{font-size:14.5px;overflow-wrap:anywhere;max-width:100%}
+.puesto small{font-size:13px}
+.puesto:not(.primero) .muneco{filter:saturate(.55) brightness(.78)}
+.primero{width:170px}
+.cima .primero .muneco{width:190px;height:178px;margin:12px 0 0}
+.cima .primero b{font:800 24px/1.05 Sansita,Georgia,serif}
+.cima .primero small{font-size:16px}
+.cima:has(.primero+.primero) .primero{width:140px}
+.cima:has(.primero+.primero) .primero .muneco{width:130px;height:128px}
+
+.confeti{display:none}
+.entra .confeti{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.confeti i{position:absolute;top:-34px;width:13px;height:19px;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(20,38,74,.35);animation:cae 2.4s cubic-bezier(.3,.2,.7,1) both}
+@keyframes cae{from{transform:translateY(0) rotate(0)}to{transform:translateY(108vh) rotate(var(--g))}}
+
+/* primera vez que sale: se hace esperar un poco y luego se sabe quién gana */
+.entra .duelo .antes{visibility:visible;animation:fuera_ .01s linear 1.25s both}
+.entra .duelo .luego{animation:aparece .4s cubic-bezier(.2,1.6,.4,1) 1.25s both}
+.entra .duelo .marca-si,.entra .duelo .marca-no{animation:estampa .35s cubic-bezier(.2,1.5,.4,1) .45s both}
+.entra .duelo .der .marca-si,.entra .duelo .der .marca-no{animation-delay:.85s}
+.entra .duelo .hizo{animation:asoma .25s ease-out .5s both}
+.entra .duelo .der .hizo{animation-delay:.9s}
+.entra .duelo .puntos,.entra .duelo .det{animation:asoma .3s ease-out 1.35s both}
+.entra .pierde::after{animation:apaga .5s ease-out 1.25s both}
+.entra .gana .rayos{animation:gira 16s linear infinite,asoma .4s ease-out 1.25s both}
+.entra:has(.duelo) .sello{animation-delay:1.25s;animation-fill-mode:both}
+.entra .frase-r,.entra .vosotros{animation:asoma .3s ease-out 1.5s both}
+.entra:has(.podio) .frase-r{animation-delay:.3s}
+.entra .primero .muneco{animation:aparece .5s cubic-bezier(.2,1.6,.4,1) .2s both}
+@keyframes fuera_{to{opacity:0;visibility:hidden}}
+@keyframes aparece{from{transform:scale(.6);opacity:0}}
+@keyframes estampa{from{transform:scale(2.6) rotate(-25deg);opacity:0}}
+@keyframes asoma{from{opacity:0;transform:translateY(8px)}}
+@keyframes apaga{from{opacity:0}}
+/* la tarjeta nueva entra girando */
+.entra.otra-carta .tarjeta{animation:voltea .42s ease-out}
+@keyframes voltea{from{transform:perspective(900px) rotateY(88deg)}}
+@media (prefers-reduced-motion:reduce){.confeti,.entra .confeti{display:none}.entra .duelo .antes{visibility:hidden}}
+@media (max-width:345px){.chapa{padding:0 11px 0 9px;font-size:14.5px}.ficha{font-size:13.5px}.hizo{font-size:22px}.puntos{font-size:40px}.boton.con-ico{gap:7px}.dos .boton{padding-left:10px;padding-right:10px}}
+.sello.corto{font-size:clamp(33px,10.6vw,46px);line-height:.98}
+.escena:has(.duelo){gap:11px}
+.frase-r{margin-top:-5px;font-size:17px}
+.vosotros{padding:9px 13px}
+.quien{height:140px}
+.puntos{font-size:42px;margin-top:2px}
+.mitad .det,.mitad .puntos:last-of-type{margin-bottom:8px}
+@media (max-height:700px){.quien{height:122px;width:130px}.hizo{font-size:23px}.puntos{font-size:38px}.marca-si,.marca-no{width:44px;height:44px}.su-tarjeta{min-height:38px}.mitad strong{margin-top:3px}}
+/* que el marcador no lo chive antes de tiempo */
+.pantalla:has(.escena.entra .duelo) .lado :is(small,b){animation:asoma .3s ease-out 1.3s both}
 </style>
 </head>
 <body>
@@ -517,7 +692,7 @@ function nuevaPartida(nombres,ajustes){
     eq:nombres.map(n=>({n,pts:0,pj:0,pg:0,pe:0,pp:0,ac:0,en:0})),
     cfg, cal:calendario(N,cfg), i:0, s:0, fase:"previa",
     cam:Array(N).fill(0), pen:Array(N).fill(0),
-    carta:null, verdad:0, falsas:["",""], dicha:"", votos:{}, prop:{}, cambios:0, res:[null,null], des:null, fin:0, lados:null, vez:false,
+    carta:null, verdad:0, falsas:["",""], dicha:"", votos:{}, prop:{}, cambios:0, res:[null,null], des:null, fin:0, lados:null, cartas:null, vez:false,
     usadas:[], cats:{}, ultCat:""
   };
 }
@@ -630,7 +805,8 @@ const acuerdo=(J,eqs)=>eqs.length&&eqs.every(e=>e in J.prop&&J.prop[e]===J.prop[
 /* ---------- encuentro a la vez ----------
    Los dos equipos preparan su tarjeta al mismo tiempo y luego se responden también a la vez. Con J.fase "doble", J.lados
    tiene el turno de cada uno (0, el de encuentro.a; 1, el de encuentro.b), que pasa por
-   previa, inventar, lista, votar y votada. Al acabar los dos se destapa uno y luego el otro, como siempre. */
+   previa, inventar, lista, votar y votada. Cuando han votado todos, se resuelven los dos y se pasa directamente al resumen;
+   J.cartas guarda las dos tarjetas por si alguien quiere verlas. */
 const DEL_TURNO=["fase","carta","verdad","falsas","dicha","votos","prop","cambios","fin"];
 const copiaTurno=(a,de)=>{for(const k of DEL_TURNO) a[k]=de[k];return a};
 function abreDoble(J){
@@ -658,12 +834,16 @@ function tarea(J,es){
     if(J.lados[s].fase==="votar"&&enLado(J,s,()=>votantes(J).some(v=>v.eqs.includes(e)&&!(v.id in J.votos)))) return s;
   return -1;
 }
-// Cuando los dos lados han llegado al mismo punto, se pasa al siguiente. Devuelve true si ya se destapa.
+// Cuando los dos lados han llegado al mismo punto, se pasa al siguiente. Devuelve true si ya hay resultado.
 function avanza(J){
   if(J.fase!=="doble") return false;
   const todos=f=>J.lados.every(t=>t.fase===f);
   if(todos("lista")){const fin=plazo(J.cfg.tVot);J.lados.forEach(t=>{t.fase="votar";t.fin=fin})}
-  else if(todos("votada")){copiaTurno(J,J.lados[0]);J.s=0;destapa(J);return true}
+  else if(todos("votada")){
+    J.cartas=J.lados.map(t=>t.carta);
+    J.lados.forEach((t,s)=>{copiaTurno(J,t);J.s=s;destapa(J)});
+    J.lados=null;cierraEncuentro(J);return true;
+  }
   return false;
 }
 
@@ -710,17 +890,12 @@ function cierraEncuentro(J){
 }
 function siguientePaso(J){
   if(J.fase==="revelar"&&J.cfg.modo==="liga"){
-    if(J.s) cierraEncuentro(J);
-    else{
-      J.s=1;
-      if(J.lados){copiaTurno(J,J.lados[1]);J.lados=null;destapa(J)}      // a la vez: la otra tarjeta ya está respondida
-      else J.fase="previa";
-    }
+    if(J.s===0){J.s=1;J.lados=null;J.fase="previa"} else cierraEncuentro(J);
     return true;
   }
   if(J.fase!=="revelar"&&J.fase!=="resumen") return false;
   const v=encuentro(J).v;
-  J.res=[null,null];J.des=null;J.s=0;J.carta=null;J.lados=null;J.vez=false;
+  J.res=[null,null];J.des=null;J.s=0;J.carta=null;J.lados=null;J.cartas=null;J.vez=false;
   if(J.i+1>=J.cal.length){J.fase="final";return true}
   J.i++;J.fase="previa";
   if(encuentro(J).v!==v) J.cam.fill(0);
@@ -856,7 +1031,7 @@ function vistaTurno(yo,host){
     eq:J.eq.map(e=>({...e})),k:[J.i,J.s,J.fase,J.cambios,P.u].join("."),queda:J.fin?Math.max(0,J.fin-Date.now()):null,
     hizo:J.res.map(x=>x&&x.vs.filter(q=>q.tipo==="rival").map(q=>q.ac)[0]),
     grada:enc?gradaDe(J):[],soyF:f>=0&&lleva(f),propioF:yo>=0&&f===yo,con:J.eq.map((_,e)=>cuantos(e)),sin:P.sin,puedeAtras:!!P.hist.length,
-    prox:J.cal.slice(J.i+1,J.i+4),vez:!!J.vez,otra:J.fase==="revelar"&&!!J.lados};
+    prox:J.cal.slice(J.i+1,J.i+4),vez:!!J.vez};
   const c=J.carta;
   if(v.soyF&&(J.fase==="inventar"||J.fase==="leer")) v.priv={c:c.c,p:c.p,r:c.r,verdad:J.verdad,cambios:J.cambios,libres:gratisQuedan(J),coste:costeCambio(J)};
   if(J.fase==="leer"||J.fase==="votar") v.pub={c:c.c,p:c.p};
@@ -872,7 +1047,10 @@ function vistaTurno(yo,host){
     v.pub={c:c.c,p:c.p,r:c.r};v.res=J.res[J.s];
     v.op=recuentoOpiniones(c.id);
   }
-  if(J.fase==="resumen") v.des=J.des;
+  if(J.fase==="resumen"){
+    v.des=J.des;
+    if(J.cartas) v.dos=J.cartas.map((x,k)=>({pub:{c:x.c,p:x.p,r:x.r},res:J.res[k],op:recuentoOpiniones(x.id)}));
+  }
   return v;
 }
 // Copia de la partida para los demás móviles, por si el principal se apaga. Va sin la tarjeta en juego:
@@ -957,16 +1135,18 @@ function recuerda(ids){
 const TIPOS=[["buena","Buena"],["facil","Muy fácil"],["dificil","Muy difícil"],["fuera","No sacarla más"]];
 const opiniones=()=>leer(".votos")||{};
 const recuentoOpiniones=id=>{const o={};Object.values(opiniones()[id]||{}).forEach(t=>o[t]=(o[t]||0)+1);return o};
-const miOpinion=quien=>!P.espera&&P.J.carta&&P.J.fase==="revelar"?(opiniones()[P.J.carta.id]||{})[quien]||null:null;
+// Las tarjetas que se pueden valorar ahora: la que se acaba de destapar, o las dos si se ha jugado a la vez
+const destapadas=()=>P.espera?[]:P.J.fase==="revelar"?[P.J.carta]:P.J.fase==="resumen"&&P.J.cartas||[];
+const miOpinion=quien=>{const o=opiniones();return Object.fromEntries(destapadas().map(c=>[c.id,(o[c.id]||{})[quien]]).filter(x=>x[1]))};
 function apuntaOpinion(id,quien,tipo){
   const o=opiniones(), c=o[id]=o[id]||{};
   tipo?c[quien]=tipo:delete c[quien];
   if(!Object.keys(c).length) delete o[id];
   guardar(".votos",o);
 }
-function opina(quien,tipo){
-  const J=P.J;if(J.fase!=="revelar"||!TIPOS.some(t=>t[0]===tipo)) return;
-  apuntaOpinion(J.carta.id,quien,miOpinion(quien)===tipo?null:tipo);
+function opina(quien,tipo,id){
+  if(!destapadas().some(c=>c.id===id)||!TIPOS.some(t=>t[0]===tipo)) return;
+  apuntaOpinion(id,quien,miOpinion(quien)[id]===tipo?null:tipo);
 }
 // Con opiniones contrarias manda la mayoría; en un empate, la tarjeta se queda como estaba
 memoria=()=>{
@@ -982,7 +1162,7 @@ memoria=()=>{
 function haz(a,d={}){
   if(P.modo==="entra"){
     manda(enlace,{q:"haz",a,d,k:V.k});
-    if(a==="opina"&&V.res) apuntaOpinion(V.res.id,miId,V.miOp===d.tipo?null:d.tipo);      // por si otro día lleva la partida este móvil
+    if(a==="opina") apuntaOpinion(d.id,miId,V.miOp[d.id]===d.tipo?null:d.tipo);      // por si otro día lleva la partida este móvil
     return;
   }
   ejecuta(a,d,P.yo,miId);
@@ -995,7 +1175,7 @@ function ejecuta(a,d,eq,quien){
   if(J.fase==="doble"&&a!=="atras"&&a!=="acaba"){
     const s=tarea(J,llevados(eq,quien===miId)), antes=a==="vota"?JSON.stringify({...J,lados:J.lados.map(t=>({...t,fase:"votar",votos:{},prop:{},fin:0}))}):null;
     ok=s>=0&&enLado(J,s,()=>a==="ver"?verCarta(J):a==="cambiar"?cambiaCarta(J):a==="listas"?trolasListas(J,d.falsas,d.dicha):a==="vota"?vota(J,d.votos||{}):a==="propone"?propone(J,eq,d.n):false);
-    if(ok&&avanza(J)) apunta(antes);
+    if(ok&&avanza(J)) apunta(antes);        // ya hay resultado
     if(ok) difunde();
     return;
   }
@@ -1009,7 +1189,7 @@ function ejecuta(a,d,eq,quien){
     ok=vota(J,d.votos||{});if(ok&&J.fase==="revelar") apunta(antes);
   }
   else if(a==="propone") ok=propone(J,eq,d.n);
-  else if(a==="opina"){opina(quien,d.tipo);ok=true}
+  else if(a==="opina"){opina(quien,d.tipo,d.id);ok=true}
   else if(a==="sigue"){const antes=JSON.stringify(J);ok=siguientePaso(J);if(ok){apunta(antes);P.sin=P.sin.filter(e=>!P.moviles.some(m=>m.on&&m.eq===e))}}
   else if(a==="atras"&&P.hist.length){P.J=JSON.parse(P.hist.pop());P.u++;ok=true}
   else if(a==="acaba"){apunta();ok=acabaYa(J)}
@@ -1367,8 +1547,8 @@ function panelWifi(){
 /* ---------- piezas ---------- */
 const pinta_=k=>h("div",{class:"pinta","aria-hidden":"true"},Array.from({length:Math.max(0,k)+1},()=>h("i")));
 const dorso=()=>h("div",{class:"carta dorso","aria-hidden":"true"},h("div",{class:"trama"},h("div",{class:"marca"},h("span",{},"¿"),h("span",{},"¿"))));
-function mesa(e){                  // la mesa toma el color del equipo que farolea
-  const c=e==null||e<0?null:color(e), r=document.documentElement.style;
+function mesa(e){                  // la mesa toma el color del equipo que farolea; "noche", para quien pierde
+  const c=e==="noche"?"#414D68":e==null||e<0?null:color(e), r=document.documentElement.style;
   r.setProperty("--mesa",c||"#F5B800");r.setProperty("--sobre",c?"#fff":"#14264A");
   r.setProperty("--accion",c?"#fff":"#14264A");r.setProperty("--accion-t",c?"#14264A":"#fff");
   document.querySelector("meta[name=theme-color]").content=c||"#F5B800";
@@ -1380,13 +1560,43 @@ dlg.addEventListener("close",()=>{dlg.replaceChildren();delete dlg.dataset.fuera
 const cerrarDlg=()=>dlg.close();
 const soy=()=>V.solo||P.fin||V.fase==="sala"?null:h("p",{class:"soy",style:cs(V.yo)},V.yo>=0?["Este móvil: ",h("b",{},nom(V.yo))]:"Este móvil solo mira");
 const boton=(txt,f,clase="boton",mas={})=>h("button",{class:clase,type:"button",on:{click:f},...mas},txt);
+// Dibujos de línea, en una caja de 24×24
+const ICONOS={
+  mas:"M12 5V19M5 12H19", qr:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500M20 14v2.500M14 20h2.500M17.500 17.500h2.500v2.500",
+  movil:"M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2",
+  duda:"M8.300 9a3.700 3.700 0 1 1 5.300 3.300c-1.100.6-1.600 1.200-1.600 2.400M12 18.800v.1", baja:"M5 20h14M12 4v11M7 10.500l5 5 5-5",
+  cambia:"M5 10a7.500 7.500 0 0 1 13-3.500L20 9M20 4v5h-5M19 14a7.500 7.500 0 0 1-13 3.500L4 15M4 20v-5h5", atras:"M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3",
+  bandera:"M6 21V4M6 5c4-2.500 7 2 12 0v9c-5 2-8-2.500-12 0", puerta:"M13 4H6v16h7M10.500 12H20M16.500 8.500L20 12l-3.500 3.500",
+  copa:"M8 4h8v5a4 4 0 0 1-8 0zM8 5.500H4.500A3.500 3.500 0 0 0 8 9.500M16 5.500h3.500A3.500 3.500 0 0 1 16 9.500M12 13v4M8.500 20h7M9.500 17h5",
+  ajustes:"M4 7h8M18 7h2M4 17h2M12 17h8M15 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM9 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z",
+  wifi:"M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M9.700 16.300a3.500 3.500 0 0 1 4.600 0M12 19.800v.1", envia:"M12 15V4M8 7.500L12 3.500l4 4M7 11H5v9h14v-9h-2",
+  lapiz:"M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500l3.500 3.500", voz:"M4 10v4h3l8 4V6l-8 4zM18.500 9.500a4 4 0 0 1 0 5M8 14.500V19h2.500",
+  si:"M5 12.500l4.500 4.500L19 7", no:"M6 6l12 12M18 6L6 18", menu:"M4 7h16M4 12h16M4 17h16", sigue:"M5 12h14M13 6l6 6-6 6", otra:"M20 12a8 8 0 1 1-2.500-5.800M20 3.500v4.500h-4.500",
+  equipo:"M10 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M19 7v6M16 10h6", trueque:"M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4",
+  ojo:"M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  buena:"M7 11v9H4v-9zM7 11l4-7c1.500 0 2.500 1 2.300 2.600L12.800 10H19a1.500 1.500 0 0 1 1.500 1.800l-1.200 6.600A2 2 0 0 1 17.300 20H7", facil:"M20 4C12 4 6 8 6 15v5M6 15h5c5-1 8-5 9-11M10 11h5",
+  dificil:"M7 7v10M4 9.500v5M17 7v10M20 9.500v5M7 12h10", fuera:"M5 7h14M9.500 7V4.500h5V7M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"
+};
+const ico=n=>{const s=h("span",{class:"ico i-"+n,"aria-hidden":"true"});s.innerHTML=`<svg viewBox="0 0 24 24"><path d="${ICONOS[n]}"/></svg>`;return s};
+const botonI=(i,txt,f,clase="boton",mas={})=>h("button",{class:clase+" con-ico",type:"button",on:{click:f},...mas},ico(i),h("span",{},txt));
+// El muñeco de un equipo: normal, feliz, triste o igual
+const MUNECOS={"normal":"<svg viewBox=\"-116 -124 240 250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g class=\"cuerpo\"><g stroke=\"#14264A\" stroke-width=\"7.800000000000001\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M-26 92V109M22 92V109\"/></g><g fill=\"#14264A\"><path d=\"M-38 119Q-39 104-25 104Q-2 104-1 119Z\"/><path d=\"M10 119Q9 104 23 104Q46 104 47 119Z\"/></g><g class=\"tronco\"><g class=\"bi\"><path d=\"M-66 14Q-88 30-70 46\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"-64\" cy=\"48\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><g class=\"bd\"><path d=\"M66 18Q84 36 80 58\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"66\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><rect x=\"-68\" y=\"-100\" width=\"136\" height=\"196\" rx=\"19\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"7\"/><path d=\"M-9-82H-50V78H-9M9-82H50V-22M50 30V78H9\" fill=\"none\" stroke=\"var(--c,#C0272D)\" stroke-width=\"6.6499999999999995\"/><ellipse cx=\"-20\" cy=\"-30\" rx=\"18\" ry=\"21\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.95\"/><ellipse cx=\"18\" cy=\"-31\" rx=\"18\" ry=\"21\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.95\"/><circle cx=\"-11\" cy=\"-28\" r=\"8.500\" fill=\"#14264A\"/><circle cx=\"-8.5\" cy=\"-31\" r=\"2.600\" fill=\"#fff\"/><circle cx=\"27\" cy=\"-29\" r=\"8.500\" fill=\"#14264A\"/><circle cx=\"29.5\" cy=\"-32\" r=\"2.600\" fill=\"#fff\"/><path d=\"M-40-58Q-28-66-8-60\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><path d=\"M8-68Q24-79 38-64\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><path d=\"M-31 30Q2 58 37 32Q30 65 3 65Q-22 64-31 30Z\" fill=\"#14264A\" stroke=\"#14264A\" stroke-width=\"5.95\" stroke-linejoin=\"round\"/><path d=\"M-6 47L9 48 8 58-5 57Z\" fill=\"#F5B800\"/><g class=\"nariz\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6L62 3\" stroke=\"#14264A\" stroke-width=\"33\"/><path d=\"M6 6L62 3\" stroke=\"var(--c,#C0272D)\" stroke-width=\"20\"/></g></g></g></g></svg>","feliz":"<svg viewBox=\"-116 -124 240 250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g class=\"cuerpo\"><g stroke=\"#14264A\" stroke-width=\"7.800000000000001\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M-26 92V109M22 92V109\"/></g><g fill=\"#14264A\"><path d=\"M-38 119Q-39 104-25 104Q-2 104-1 119Z\"/><path d=\"M10 119Q9 104 23 104Q46 104 47 119Z\"/></g><g class=\"tronco\"><g class=\"bi\"><path d=\"M-66 14Q-92 0-92-40\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"-92\" cy=\"-50\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><g class=\"bd\"><path d=\"M66 14Q94 2 96-40\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"96\" cy=\"-50\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><rect x=\"-68\" y=\"-100\" width=\"136\" height=\"196\" rx=\"19\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"7\"/><path d=\"M-9-82H-50V78H-9M9-82H50V-22M50 30V78H9\" fill=\"none\" stroke=\"var(--c,#C0272D)\" stroke-width=\"6.6499999999999995\"/><g fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"><path d=\"M-37-22Q-21-52-4-24\"/><path d=\"M4-25Q21-54 38-25\"/></g><path d=\"M-40-60Q-26-72-8-63\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><path d=\"M9-66Q25-77 39-64\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><g fill=\"#F0B9A6\"><ellipse cx=\"-40\" cy=\"12\" rx=\"10\" ry=\"6.500\"/></g><path d=\"M-34 22Q2 46 40 24Q38 72 4 72Q-28 70-34 22Z\" fill=\"#14264A\" stroke=\"#14264A\" stroke-width=\"5.95\" stroke-linejoin=\"round\"/><path d=\"M-14 62Q4 50 24 61Q16 70 4 70Q-8 69-14 62Z\" fill=\"#E4566B\"/><path d=\"M-6 37L9 38 8 49-5 48Z\" fill=\"#F5B800\"/><g class=\"nariz\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6L92 0\" stroke=\"#14264A\" stroke-width=\"33\"/><path d=\"M6 6L92 0\" stroke=\"var(--c,#C0272D)\" stroke-width=\"20\"/></g><path d=\"M78-5H92\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></g></g></g></svg>","triste":"<svg viewBox=\"-116 -124 240 250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g class=\"cuerpo\"><g stroke=\"#14264A\" stroke-width=\"7.800000000000001\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M-26 92V109M22 92V109\"/></g><g fill=\"#14264A\"><path d=\"M-38 119Q-39 104-25 104Q-2 104-1 119Z\"/><path d=\"M10 119Q9 104 23 104Q46 104 47 119Z\"/></g><g class=\"tronco\"><g class=\"bi\"><path d=\"M-66 14Q-84 34-80 62\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"-80\" cy=\"70\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><g class=\"bd\"><path d=\"M66 14Q84 34 80 62\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"70\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><rect x=\"-68\" y=\"-100\" width=\"136\" height=\"196\" rx=\"19\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"7\"/><path d=\"M-9-82H-50V78H-9M9-82H50V-22M50 30V78H9\" fill=\"none\" stroke=\"var(--c,#C0272D)\" stroke-width=\"6.6499999999999995\"/><ellipse cx=\"-20\" cy=\"-28\" rx=\"18\" ry=\"21\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.95\"/><ellipse cx=\"18\" cy=\"-29\" rx=\"18\" ry=\"21\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.95\"/><circle cx=\"-16\" cy=\"-18\" r=\"8.500\" fill=\"#14264A\"/><circle cx=\"-13.5\" cy=\"-21\" r=\"2.600\" fill=\"#fff\"/><circle cx=\"22\" cy=\"-19\" r=\"8.500\" fill=\"#14264A\"/><circle cx=\"24.5\" cy=\"-22\" r=\"2.600\" fill=\"#fff\"/><path d=\"M-42-50Q-26-60-10-68\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><path d=\"M8-69Q24-62 40-52\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><path d=\"M-26 62Q2 30 32 60\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><path class=\"lagrima\" d=\"M-34-4Q-44 12-34 18Q-24 12-34-4Z\" fill=\"#7CC4F2\" stroke=\"#14264A\" stroke-width=\"4\" stroke-linejoin=\"round\"/><g class=\"nariz\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6Q40 2 46 26T52 58\" stroke=\"#14264A\" stroke-width=\"33\"/><path d=\"M6 6Q40 2 46 26T52 58\" stroke=\"var(--c,#C0272D)\" stroke-width=\"20\"/></g></g></g></g></svg>","igual":"<svg viewBox=\"-116 -124 240 250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g class=\"cuerpo\"><g stroke=\"#14264A\" stroke-width=\"7.800000000000001\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M-26 92V109M22 92V109\"/></g><g fill=\"#14264A\"><path d=\"M-38 119Q-39 104-25 104Q-2 104-1 119Z\"/><path d=\"M10 119Q9 104 23 104Q46 104 47 119Z\"/></g><g class=\"tronco\"><g class=\"bi\"><path d=\"M-66 18Q-82 34-94 8\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"-96\" cy=\"-2\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><g class=\"bd\"><path d=\"M66 18Q82 34 96 8\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"98\" cy=\"-2\" r=\"11\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.500\"/></g><rect x=\"-68\" y=\"-100\" width=\"136\" height=\"196\" rx=\"19\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"7\"/><path d=\"M-9-82H-50V78H-9M9-82H50V-22M50 30V78H9\" fill=\"none\" stroke=\"var(--c,#C0272D)\" stroke-width=\"6.6499999999999995\"/><ellipse cx=\"-20\" cy=\"-30\" rx=\"18\" ry=\"21\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.95\"/><ellipse cx=\"18\" cy=\"-31\" rx=\"18\" ry=\"21\" fill=\"#fff\" stroke=\"#14264A\" stroke-width=\"5.95\"/><circle cx=\"-27\" cy=\"-26\" r=\"8.500\" fill=\"#14264A\"/><circle cx=\"-24.5\" cy=\"-29\" r=\"2.600\" fill=\"#fff\"/><circle cx=\"11\" cy=\"-27\" r=\"8.500\" fill=\"#14264A\"/><circle cx=\"13.5\" cy=\"-30\" r=\"2.600\" fill=\"#fff\"/><path d=\"M-40-60H-9\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><path d=\"M8-70Q24-80 38-66\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"9.1\" stroke-linecap=\"round\"/><path d=\"M-24 50Q4 44 30 52\" fill=\"none\" stroke=\"#14264A\" stroke-width=\"8\" stroke-linecap=\"round\"/><g class=\"nariz\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6L58 4\" stroke=\"#14264A\" stroke-width=\"33\"/><path d=\"M6 6L58 4\" stroke=\"var(--c,#C0272D)\" stroke-width=\"20\"/></g></g></g></g></svg>"};
+const muneco=(estado,e,clase="")=>{const s=h("span",{class:"muneco m-"+estado+" "+clase,"aria-hidden":"true",style:cs(e)}), x=h("span",{class:"espejo"});x.innerHTML=MUNECOS[estado];s.append(x);return s};
+// Minicartas que caen cuando se gana
+const confeti=e=>h("div",{class:"confeti","aria-hidden":"true"},Array.from({length:30},(_,i)=>h("i",{style:`left:${(i*37+azar(9))%100}%;background:${[color(e),"#fff","#F5B800","#14264A"][i%4]};animation-delay:${(1.1+azar(12)/10).toFixed(1)}s;animation-duration:${(1.9+azar(14)/10).toFixed(1)}s;--g:${azar(2)?"":"-"}${300+azar(500)}deg`})));
+/* Un resultado de dos: la pantalla partida por la mitad, cada una con su muñeco. x={e, gana:1|0|-1, ok:true|false|null, txt, pts, det, mas} */
+function duelo(...lados){
+  return h("div",{class:"duelo"},lados.map((x,i)=>h("div",{class:"mitad "+(x.gana>0?"gana":x.gana<0?"pierde":"tablas")+(i?" der":""),style:cs(x.e)},h("i",{class:"rayos"}),
+    h("div",{class:"quien"},muneco("normal",x.e,"antes"),muneco(x.gana>0?"feliz":x.gana<0?"triste":"igual",x.e,"luego"),x.ok==null?null:h("b",{class:"marca-"+(x.ok?"si":"no")},ico(x.ok?"si":"no"))),
+    h("strong",{},nom(x.e)),h("span",{class:"hizo"},x.txt),x.pts==null?null:h("span",{class:"puntos"},signo(x.pts)),x.det&&x.det.length?h("small",{class:"det"},x.det.map(t=>h("span",{},t))):null,x.mas)));
+}
 function pregunta(titulo,texto,si,f){
   dialogo(h("h2",{},titulo),h("p",{style:"margin-bottom:20px"},texto),
     h("div",{class:"pila"},boton(si,()=>{cerrarDlg();f()}),boton("Cancelar",cerrarDlg,"boton linea")));
 }
 const largo=(t,a,b)=>t.length>b?" chica":t.length>a?" larga":"";
 function tarjeta(e,c,...dentro){
-  return h("div",{class:"tarjeta",style:cs(e)},pinta_(e),h("div",{class:"marco"},c.c&&h("div",{class:"cat"},c.c),h("p",{class:"frase"+largo(c.p,150,215)},c.p),...dentro),pinta_(e));
+  return h("div",{class:"tarjeta",style:cs(e)},pinta_(e),h("div",{class:"marco"},c.c&&h("div",{class:"tope"},h("div",{class:"cat"},c.c),c.extra),h("p",{class:"frase"+largo(c.p,150,215)},c.p),...dentro),pinta_(e));
 }
 const cajaVerdad=(r,t)=>h("div",{class:"verdad"+(r.length>75?" larga":"")},h("small",{},t),h("p",{},r));
 
@@ -1480,14 +1690,14 @@ function mascota(){
 function irInicio(){
   P=null;V=null;eligiendo=false;ponAviso(null);mesa(null);
   const v=guardada(), sigue=v&&!v.fin&&(v.modo==="entra"||v.espera||(v.J&&v.J.fase!=="final"));
-  pon(mascota(),
+  pon(h("div",{class:"arriba"},botonI("duda","Reglas",()=>reglas(),"chapa"),botonI("baja","Instalar",instalar,"chapa instalar",{id:"instalar",hidden:true})),
+    mascota(),
     h("h1",{},"Mentirol"),
     h("p",{class:"entrada"},"Una verdad absurda y dos trolas. ¿Quién\u00a0pica?"),
     h("div",{class:"pila"},
-      sigue&&boton("Seguir la partida",()=>volver(v)),
-      boton("Nueva partida",nueva,"boton"+(sigue?" linea":"")),
-      boton("Unirme con un código",()=>irUnirse(""),"boton claro"),
-      h("div",{class:"en-fila"},boton("Un solo móvil",()=>irSolo(),"texto"),boton("Reglas",()=>reglas(),"texto"),boton("Instalar",instalar,"texto",{id:"instalar",hidden:true}))));
+      sigue&&botonI("sigue","Seguir la partida",()=>volver(v)),
+      botonI("mas","Nueva partida",nueva,"boton"+(sigue?" linea":"")),
+      h("div",{class:"fichas-b dos-f"},botonI("qr","Unirme con un código",()=>irUnirse(""),"ficha"),botonI("movil","Un solo móvil",()=>irSolo(),"ficha"))));
   pintaInstalar();
   if(!leer(".visto")){guardar(".visto",1);reglas(true)}
 }
@@ -1661,7 +1871,7 @@ function textoLado(e){
 }
 function cabecera(){
   const caja=(...x)=>h("header",{class:"cabeza"},h("button",{class:"marcador"+(V.modo==="mesa"?" mesa-ab":""),"aria-label":"Ver la clasificación",on:{click:verClasificacion}},...x),
-    h("button",{class:"menu","aria-label":"Menú",on:{click:menu}},"⋯"));
+    h("button",{class:"menu","aria-label":"Menú",on:{click:menu}},ico("menu")));
   const centro=h("span",{class:"centro",id:"reloj"});
   if(V.modo==="mesa") return caja(h("span",{class:"lado",style:cs(V.f)},h("b",{},String(V.eq[V.f].pts)),h("span",{},nom(V.f)),h("small",{},"farolean")),centro,
     h("span",{class:"fichas"},V.eq.map((q,e)=>e!==V.f&&h("i",{style:cs(e)},String(q.pts)))));
@@ -1702,15 +1912,17 @@ function verClasificacion(){
     V.fase!=="final"&&V.prox.length>0&&h("p",{style:"margin-bottom:16px"},h("b",{},"Después: "),V.prox.map(x=>V.modo==="mesa"?"farolean "+nom(x.f):nom(x.a)+" contra "+nom(x.b)).join("; ")+"."),
     boton("Volver",cerrarDlg));
 }
+const acabar=()=>pregunta("Acabar la partida","El encuentro a medias no cuenta. Si te equivocas, se puede deshacer.","Acabar ya",()=>haz("acaba"));
 function menu(){
   const y=f=>()=>{cerrarDlg();f()}, lleva=P.modo==="lleva";
+  const op=(i,t,f,c="")=>botonI(i,t,f,"op "+c);
   dialogo(h("h2",{},"Menú"),P.red||!lleva?h("p",{class:"ayuda",style:"margin-bottom:6px"},"Partida "+P.codigo+". "+red.txt+"."):null,h("div",{class:"menu-lista"},
-    boton("Cómo se juega",()=>reglas(),""),boton("Clasificación",verClasificacion,""),
-    lleva?boton(P.red?"Móviles y equipos":"Conectar más móviles",y(conectar),""):boton("Cambiar de equipo",y(elegirEquipo),""),
-    lleva&&P.red&&boton("Este móvil es de otro equipo",y(elegirEquipo),""),
-    V.puedeAtras&&lleva&&boton("Deshacer lo último",y(()=>haz("atras")),""),
-    lleva&&V.fase!=="final"&&boton("Acabar ya y ver la clasificación",()=>pregunta("Acabar la partida","El encuentro a medias no cuenta. Si te equivocas, se puede deshacer.","Acabar ya",()=>haz("acaba")),""),
-    boton(lleva?"Cerrar la partida":"Salir de la partida",salir,"")));
+    op("duda","Reglas",()=>reglas()),op("copa","Clasificación",verClasificacion),
+    lleva?op("qr",P.red?"Móviles y equipos":"Conectar más móviles",y(conectar)):op("trueque","Cambiar de equipo",y(elegirEquipo)),
+    lleva&&P.red&&op("trueque","Este móvil es de otro equipo",y(elegirEquipo)),
+    V.puedeAtras&&lleva&&op("atras","Deshacer lo último",y(()=>haz("atras")))),
+    h("div",{class:"menu-lista aparte"},lleva&&V.fase!=="final"&&op("bandera","Acabar ya y ver la clasificación",acabar,"acaba"),
+    op("puerta",lleva?"Cerrar la partida":"Salir de la partida",salir,"cierra")),boton("Volver",cerrarDlg,"boton linea"));
 }
 
 /* ---------- pantallas del turno ---------- */
@@ -1725,23 +1937,28 @@ function pinta(fuerza){
   if(L.k!==V.k){L={k:V.k,falsas:["",""],dicha:null,sel:null,filas:{},vez:0};avisado=false}
   const escena=ESCENAS[P.fin?"final":V.fase]();
   // No se vuelve a dibujar si nada ha cambiado: así no se pierde lo que se está escribiendo.
-  const firma=JSON.stringify({...V,queda:0,fin:!!P.fin,...(V.fase==="inventar"&&V.soyF?{con:0,sin:0,doble:0}:{})});
+  const firma=JSON.stringify({...V,queda:0,fin:!!P.fin,...(V.fase==="inventar"&&V.soyF?{con:0,sin:0,doble:0}:{}),
+    ...(V.fase==="revelar"||V.fase==="resumen"?{con:0,sin:0,op:0,miOp:0,dos:0}:{})});
   if(!fuerza&&firma===pinta.firma&&document.querySelector(".escena")){
     const c=V.doble&&document.querySelector(".cabeza");if(c){c.replaceWith(cabecera());pintaReloj()}      // para saber que el rival ya ha acabado
-    pintaRed();return;
+    pintaOpina();pintaRed();return;
   }
   pinta.firma=firma;
   const act=document.activeElement, foco=act&&act.id, cursor=act&&act.tagName==="TEXTAREA"?[act.selectionStart,act.selectionEnd]:null, sc=scrollY, entra=ultimaClave!==V.k;ultimaClave=V.k;
-  const fin=P.fin||V.fase==="final", pri=fin?clasificacion(V.eq,V.modo):null;mesa(fin?(pri[1]&&pri[1].pos===1||!pri[0]?null:pri[0].i):V.fase==="sala"?null:V.f);
-  app.replaceChildren(h("main",{class:"pantalla"},V.fase!=="final"&&V.fase!=="sala"&&!P.fin?cabecera():null,V.fase!=="final"?soy():null,
-    h("p",{class:"corte",id:"corte",role:"status",hidden:true}),h("div",{class:"relevo",id:"relevo",role:"alert",hidden:true}),h("p",{class:"corte tiempo",id:"tiempo",role:"alert",hidden:true},V.fase==="espera"?"¡Tiempo! Meted prisa a quien falte.":V.fase==="votar"?"¡Tiempo! Hay que responder ya.":"¡Tiempo! Con lo que tengáis."),h("section",{class:"escena"+(entra?" entra":"")},escena.flat().filter(Boolean))));
+  const fin=P.fin||V.fase==="final", pri=fin?clasificacion(V.eq,V.modo):null;mesa(fin?(!V.solo&&V.yo>=0&&V.fase==="final"&&pri.find(e=>e.i===V.yo).pos>1?"noche":pri[1]&&pri[1].pos===1||!pri[0]?null:pri[0].i):V.fase==="sala"?null:V.fase==="resumen"?(!V.solo&&V.des.gana>=0&&V.yo!==V.des.gana&&(V.yo===V.a||V.yo===V.b)?"noche":V.des.gana):V.f);
+  app.replaceChildren(h("main",{class:"pantalla"},V.fase!=="final"&&V.fase!=="sala"&&!P.fin?cabecera():null,barra(),
+    h("p",{class:"corte",id:"corte",role:"status",hidden:true}),h("div",{class:"relevo",id:"relevo",role:"alert",hidden:true}),h("p",{class:"corte tiempo",id:"tiempo",role:"alert",hidden:true},V.fase==="espera"?"¡Tiempo! Meted prisa a quien falte.":V.fase==="votar"?"¡Tiempo! Hay que responder ya.":"¡Tiempo! Con lo que tengáis."),h("section",{class:"escena"+(entra?" entra":"")+(V.priv&&V.priv.cambios?" otra-carta":"")},escena.flat().filter(Boolean))));
   scrollTo(0,entra?0:sc);
   if(foco){const e=document.getElementById(foco);if(e){e.focus({preventScroll:true});if(cursor&&e.setSelectionRange)e.setSelectionRange(...cursor)}}
   pintaReloj();pintaRed();
 }
 const redibuja=()=>pinta(true);
-const pie=(...x)=>h("div",{class:"pie"},...x);
-const deshacer=()=>V.puedeAtras&&V.host&&boton("Deshacer",()=>haz("atras"),"texto");
+const pie=(...x)=>{const y=x.flat().filter(Boolean);return y.length?h("div",{class:"pie"},y):null};
+// Debajo del marcador: de quién es este móvil y, siempre en el mismo sitio, deshacer
+const barra=()=>{
+  const d=V.host&&V.puedeAtras&&!P.fin&&["previa","espera","revelar","resumen","final"].includes(V.fase)?botonI("atras","Deshacer",()=>haz("atras"),"chapa deshacer"):null, q=V.fase==="final"?null:soy();
+  return d||q?h("div",{class:"barra"},q||h("span"),d):null;
+};
 const contra=()=>V.modo==="mesa"?"Responden todos los demás.":`Responden ${nom(V.r)}`+(V.grada.length?` y vota la grada: ${lista(V.grada.map(nom))}.`:".");
 const papel=()=>V.solo||V.yo<0?"":V.yo===V.r||(V.modo==="mesa"&&V.yo!==V.f)?"rival":V.grada.includes(V.yo)?"grada":"";
 const aviso_=()=>papel()==="rival"?"Luego os toca responder, en este móvil.":papel()==="grada"?"Sois la grada: luego votáis en este móvil.":contra();
@@ -1749,6 +1966,25 @@ const sinMovil=()=>V.host&&!V.soyF?V.con[V.f]?boton("Su móvil no responde: segu
   :[h("p",{class:"ayuda",style:"text-align:center"},"No hay ningún móvil conectado de "+nom(V.f)+"."),boton("Seguir en este móvil",()=>{P.sin.push(V.f);difunde()})]:null;
 const sigueQuien=()=>V.host||(V.yo>=0&&(V.yo===V.f||V.yo===V.a||V.yo===V.b));
 const quienes=v=>v.eqs.length>1?"La grada":nom(v.eqs[0]);
+
+// La pregunta con su respuesta de verdad y, si la cambiaron, cómo la contaron
+const detalle=(pub,r)=>[h("p",{class:"frase repaso"},pub.p),cajaVerdad(pub.r,`La verdad era el ${r.verdad+1}`),r.dicha?h("p",{class:"contada"},"La han contado así: ",h("b",{},r.dicha)):null];
+// Qué dijo cada uno
+function votos(r){
+  const g=r.vs.filter(v=>v.tipo==="grada");
+  return h("ul",{class:"dijeron"},r.vs.map(v=>h("li",{style:cs(v.eqs.length>1?-1:v.eqs[0])},h("span",{},quienes(v)+(v.tipo==="grada"&&v.eqs.length===1?" (grada)":""),h("small",{},`Respuesta ${v.op+1}`+(r.ops&&!v.ac?`: ${r.ops[v.op]}`:""))),
+      h("span",{class:"fue "+(v.ac?"bien":"mal")},ico(v.ac?"si":"no"),v.ac?"Acierto":"Han picado"))),
+    g.length?h("li",{style:cs(r.f)},h("span",{},nom(r.f),h("small",{},"Por la grada")),h("span",{class:"mas-menos "+(r.grada>0?"sube":r.grada<0?"baja":"")},signo(r.grada))):null);
+}
+const cajaOpina=(id,op)=>h("div",{class:"opina","data-id":String(id)},h("span",{},"¿Qué tal esta tarjeta?"),h("div",{role:"group","aria-label":"Opinión de la tarjeta"},TIPOS.map(([k,t])=>{const mia=(V.miOp||{})[id]===k, n=op[k]||0;
+  return h("button",{type:"button","aria-pressed":String(mia),on:{click:()=>haz("opina",{tipo:k,id})}},ico(k),h("span",{},t+(n>(mia?1:0)?` (${n})`:"")))})));
+const opDe=id=>V.dos?(V.dos.find(x=>x.res.id===id)||{}).op:V.res&&V.res.id===id?V.op:null;
+// Al opinar no se vuelve a dibujar todo: así no se repiten las animaciones
+const pintaOpina=()=>document.querySelectorAll(".opina").forEach(o=>{const id=+o.dataset.id, op=opDe(id);if(op) o.replaceWith(cajaOpina(id,op))});
+function verTarjeta(k){                // a la vez solo se enseña el resultado; las tarjetas, si alguien las pide
+  const x=V.dos[k], e=x.res.f;
+  dialogo(h("h2",{style:"margin-bottom:12px"},"La tarjeta de "+nom(e)),h("div",{class:"tarjeta fija",style:cs(e)},pinta_(e),h("div",{class:"marco"},detalle(x.pub,x.res)),pinta_(e)),votos(x.res),cajaOpina(x.res.id,x.op),boton("Volver",cerrarDlg));
+}
 
 const ESCENAS={
   sala(){
@@ -1759,31 +1995,32 @@ const ESCENAS={
       return abierta?boton("Que juegue con este",()=>{P.sin.push(e);difunde()},""):h("small",{class:"mal"},"Sin conexión");
     };
     const quita=e=>V.host&&!abierta&&!V.con[e]?h("button",{type:"button",class:"quita","aria-label":"Quitar "+nom(e),on:{click:()=>{quitaEquipo(e);difunde()}}},"×"):null;
-    const equipos_=N?h("ul",{class:"sala"},V.eq.map((q,e)=>h("li",{style:cs(e)},h("span",{},q.n),h("span",{class:"dcha"},estado(q,e),quita(e))))):null;
-    const cambia=abierta?null:V.yo>=0?boton("Cambiar nuestro equipo",()=>pideNombre("Vuestro equipo","",nom(V.yo),n=>pide("nombra",{n}),boton("Pasar este móvil a otro equipo",()=>{cerrarDlg();elegirEquipo()},"boton linea")),"texto"):boton("Entrar en un equipo",elegirEquipo,"texto");
-    if(!V.host) return [h("h2",{class:"titular",style:cs(V.yo)},V.yo>=0?"Estáis dentro":"Estás dentro",V.yo>=0&&h("em",{},nom(V.yo))),
-      h("p",{class:"nota"},V.yo>=0?"En este móvil veréis vuestra tarjeta y responderéis. La partida empieza desde el móvil principal.":"Este móvil solo mira. La partida empieza desde el principal."),equipos_,
-      h("div",{class:"hoja asi"},h("h3",{},"Así vais a jugar"),h("p",{class:"ayuda"},V.dura+"."),h("div",{class:"reglas"},textoReglas(V.cfg,N,false))),
-      pie(h("div",{class:"en-fila"},cambia,boton("Salir",salir,"texto")))];
+    const edita=()=>pideNombre("Vuestro equipo","",nom(V.yo),n=>pide("nombra",{n}),boton("Pasar este móvil a otro equipo",()=>{cerrarDlg();elegirEquipo()},"boton linea"));
+    const lapiz=e=>!abierta&&e===V.yo?h("button",{type:"button",class:"editar","aria-label":"Cambiar nuestro equipo",on:{click:edita}},ico("lapiz")):null;
+    const equipos_=N?h("ul",{class:"sala"},V.eq.map((q,e)=>h("li",{style:cs(e)},h("span",{},q.n),h("span",{class:"dcha"},estado(q,e),lapiz(e),quita(e))))):null;
+    const entra=!abierta&&V.yo<0?botonI("trueque","Entrar en un equipo",elegirEquipo,"ficha"):null;
+    if(!V.host) return [h("div",{class:"entre"},h("h2",{class:"titular"},V.yo>=0?"Estáis dentro":"Estás dentro"),botonI("puerta","Salir",salir,"chapa")),
+      V.yo>=0?h("div",{class:"presenta",style:cs(V.yo)},muneco("normal",V.yo),h("b",{},nom(V.yo))):null,
+      h("p",{class:"nota"},V.yo>=0?"En este móvil veréis vuestra tarjeta y responderéis. La partida empieza desde el móvil principal.":"Este móvil solo mira. La partida empieza desde el principal."),equipos_,entra&&h("div",{class:"fichas-b"},entra),
+      h("div",{class:"hoja asi"},h("h3",{},"Así vais a jugar"),h("p",{class:"ayuda"},V.dura+"."),h("div",{class:"reglas"},textoReglas(V.cfg,N,false)))];
     const web=/^https?:$/.test(location.protocol), w=puedeWifi()&&wifi;
-    return [h("div",{class:"entre"},h("h2",{class:"titular"},"Sala"),!abierta&&boton("Cerrar",salir,"texto")),h("div",{class:"entrada-qr"},web&&dibujaQR(enlaceQR(),"Código QR para unirse a la partida "+P.codigo),
+    return [h("div",{class:"entre"},h("h2",{class:"titular"},"Sala"),!abierta&&botonI("puerta","Cerrar",salir,"chapa")),h("div",{class:"entrada-qr"},web&&dibujaQR(enlaceQR(),"Código QR para unirse a la partida "+P.codigo),
         h("div",{},h("p",{},"Que lo escaneen con la cámara, o que escriban"),h("p",{class:"grande"},P.codigo),w&&h("p",{class:"ayuda"},"Reciben también el wifi "+w.r+"."))),
       equipos_||h("p",{class:"nota"},"Aquí irán saliendo los equipos."),
-      !abierta&&h("div",{class:"fila"},h("span",{style:"font-weight:400"},V.dura),boton("Ajustes",cambiaAjustes,"texto")),
-      h("div",{class:"en-fila"},!abierta&&N<6&&boton("Añadir un equipo sin móvil",()=>pideNombre("Equipo sin móvil","Jugará con este: se lo pasaréis cuando le toque.","",n=>{const e=creaEquipo(n);if(e>=0)P.sin.push(e);difunde()}),"texto"),
-        puedeWifi()&&boton(w?"Alguien no tiene datos":"Compartir el wifi",()=>invitar(true,w?"solo":"wifi"),"texto"),
-        web&&navigator.share&&boton("Enviar el enlace",()=>navigator.share({title:"Mentirol",text:"Únete a la partida "+P.codigo+" de Mentirol",url:enlaceInvitar()}).catch(()=>{}),"texto"),
-        cambia,!abierta&&boton("Cómo se juega",()=>reglas(),"texto")),
-      pie(abierta?boton("Volver a la partida",()=>{salaAbierta=false;pinta(true)})
-        :h("button",{class:"boton"+(N<2?" espera":""),type:"button",disabled:N<2,on:{click:empieza}},N<2?"Hacen falta 2 equipos":"Empezar a jugar"))];
+      h("div",{class:"fichas-b"},!abierta&&botonI("ajustes","Ajustes",cambiaAjustes,"ficha"),!abierta&&botonI("duda","Reglas",()=>reglas(),"ficha"),
+        web&&navigator.share&&botonI("envia","Enviar el enlace",()=>navigator.share({title:"Mentirol",text:"Únete a la partida "+P.codigo+" de Mentirol",url:enlaceInvitar()}).catch(()=>{}),"ficha"),
+        puedeWifi()&&botonI("wifi",w?"Alguien no tiene datos":"Compartir el wifi",()=>invitar(true,w?"solo":"wifi"),"ficha"),
+        !abierta&&N<6&&botonI("equipo","Equipo sin móvil",()=>pideNombre("Equipo sin móvil","Jugará con este: se lo pasaréis cuando le toque.","",n=>{const e=creaEquipo(n);if(e>=0)P.sin.push(e);difunde()}),"ficha"),entra),
+      pie(abierta?botonI("sigue","Volver a la partida",()=>{salaAbierta=false;pinta(true)})
+        :[h("p",{class:"ayuda",style:"text-align:center"},V.dura+"."),N<2?h("button",{class:"boton espera",type:"button",disabled:true},"Hacen falta 2 equipos"):botonI("sigue","Empezar a jugar",empieza)])];
   },
   previa(){
     if(V.propioF) return [h("h2",{class:"titular"},V.doble?"Preparad las trolas":"Os toca farolear"),h("p",{class:"nota"},"Vais a ver una pregunta y su respuesta verdadera. Que nadie más mire. "+(V.doble?`A la vez se preparan ${nom(V.r)}.`:contra())),
-      h("div",{class:"hueco2"},h("button",{"aria-label":"Ver la tarjeta",on:{click:()=>haz("ver")}},dorso())),pie(boton("Ver la tarjeta",()=>haz("ver")),deshacer())];
+      h("div",{class:"hueco2"},h("button",{"aria-label":"Ver la tarjeta",on:{click:()=>haz("ver")}},dorso())),pie(botonI("ojo","Ver la tarjeta",()=>haz("ver")))];
     if(V.soyF) return [h("h2",{class:"titular",style:cs(V.f)},V.solo?"Pasad el móvil a":"Pasad este móvil a",h("em",{},nom(V.f))),h("p",{class:"nota"},(V.doble?"Les toca preparar sus trolas. Que nadie más mire la pantalla.":"Les toca farolear. Que nadie más mire la pantalla. "+contra())),
-      h("div",{class:"hueco2"},h("button",{"aria-label":"Ver la tarjeta",on:{click:()=>haz("ver")}},dorso())),pie(boton("Ya lo tenemos: ver la tarjeta",()=>haz("ver")),deshacer())];
+      h("div",{class:"hueco2"},h("button",{"aria-label":"Ver la tarjeta",on:{click:()=>haz("ver")}},dorso())),pie(botonI("ojo","Ya lo tenemos: ver la tarjeta",()=>haz("ver")))];
     return [h("h2",{class:"titular",style:cs(V.f)},"Ahora farolean",h("em",{},nom(V.f))),h("p",{class:"nota"},"Están viendo su tarjeta en su móvil. "+aviso_()),V.i>0||V.s>0?h("div",{class:"hoja"},tablaClasi()):null,
-      pie(sinMovil(),deshacer())];
+      pie(sinMovil())];
   },
   inventar(){
     if(!V.soyF) return [h("h2",{class:"titular",style:cs(V.f)},"Inventando trolas",h("em",{},nom(V.f))),h("p",{class:"nota"},"En nada saldrá una pregunta con tres respuestas, y solo una es verdad. "+aviso_()),V.i>0||V.s>0?h("div",{class:"hoja"},tablaClasi()):null,
@@ -1791,12 +2028,13 @@ const ESCENAS={
     const c=V.priv, esc=!!V.doble||(P.esc??V.cfg.faroleo==="escrito"), gratis=c.coste===0;
     const pts=plural(c.coste,"punto","puntos");
     const cambia=()=>gratis?haz("cambiar"):pregunta("Cambiar cuesta "+pts,c.coste>1?"Ya habéis cambiado mucho en esta vuelta: cada cambio más os cuesta 2 puntos.":"Ya habéis gastado los cambios gratis de esta vuelta.","Cambiar y perder "+pts,()=>haz("cambiar"));
-    const otra=boton(gratis?`Cambiar de tarjeta (${c.libres} gratis)`:`Cambiar de tarjeta (−${pts})`,cambia,"texto");
+    // En la esquina de la tarjeta, que es lo que cambia
+    c.extra=h("button",{type:"button",class:"cambia"+(gratis?"":" cuesta"),"aria-label":"Cambiar de tarjeta, "+(gratis?plural(c.libres,"cambio gratis","cambios gratis"):"cuesta "+pts),on:{click:cambia}},ico("cambia"),h("span",{},"Cambiar",h("b",{},gratis?`${c.libres} gratis`:`−${pts}`)));
     // Se recuerda en este móvil para los turnos siguientes
     const modo=x=>{P.esc=x;salva();redibuja();const t=x&&document.getElementById("trola0");if(t){t.focus({preventScroll:true});t.scrollIntoView({block:"center"})}};
     if(!esc) return [tarjeta(V.f,c,cajaVerdad(c.r,"La verdad")),h("p",{class:"nota"},"Inventad dos respuestas falsas que cuelen. Podéis escribirlas aquí o decirlas en voz alta."),
-      pie(h("div",{class:"dos"},boton("Escribirlas",()=>modo(true),"boton linea"),boton("Ya las tenemos",()=>haz("listas"))),otra)];
-    const listo=boton(V.doble?"Ya las tenemos":"Barajar y enseñar",()=>haz("listas",{falsas:L.falsas,dicha:L.dicha})), igual=h("p",{class:"ayuda",role:"status",style:"font-weight:700"});
+      pie(h("div",{class:"dos"},botonI("lapiz","Escribirlas",()=>modo(true),"boton linea"),botonI("voz","Ya las tenemos",()=>haz("listas"))))];
+    const listo=botonI("si",V.doble?"Ya las tenemos":"Barajar y enseñar",()=>haz("listas",{falsas:L.falsas,dicha:L.dicha})), igual=h("p",{class:"ayuda",role:"status",style:"font-weight:700"});
     const mira=()=>{const p=pegaTrolas(c.r,L.falsas,pule(L.dicha));listo.disabled=!!p;igual.hidden=p!=="igual";igual.textContent=p==="igual"?"Las tres respuestas tienen que ser distintas.":""};
     const campo=i=>h("textarea",{id:"trola"+i,rows:2,maxlength:140,placeholder:i?"La otra trola":"Una trola","aria-label":"Trola "+(i+1),autocomplete:"off",enterkeyhint:i?"done":"next",
       on:{input:e=>{L.falsas[i]=e.target.value;mira()},keydown:e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();i?e.target.blur():t[1].focus()}}}});
@@ -1810,14 +2048,14 @@ const ESCENAS={
     d.value=L.dicha??c.r;cambiada();queueMicrotask(crece);
     return [tarjeta(V.f,c,h("div",{class:"verdad retoque"},h("small",{},"La verdad. Contadla a vuestra manera si suena rara:"),d,era)),
       h("div",{class:"pila",style:"gap:8px"},t,igual,h("p",{class:"ayuda"},V.doble?"Se barajan con la verdad y salen cuando hayáis acabado los dos equipos. La mayúscula y el punto se ponen solos.":"Se barajan con la verdad y salen las tres. La mayúscula y el punto se ponen solos.")),
-      h("div",{class:"pie suelto"},listo,h("div",{class:"en-fila"},V.doble?null:boton("Mejor en voz alta",()=>modo(false),"texto"),otra))];
+      h("div",{class:"pie suelto"},V.doble?listo:h("div",{class:"dos"},botonI("voz","En voz alta",()=>modo(false),"boton linea alto"),listo))];
   },
   leer(){
     if(!V.soyF) return [h("h2",{class:"titular",style:cs(V.f)},"Escuchad a",h("em",{},nom(V.f))),tarjeta(V.f,V.pub),h("p",{class:"nota"},"Van a leer tres respuestas. Quedaos con el número de la que creáis verdadera"+(papel()?": luego lo marcáis aquí.":"."))];
     const c=V.priv;
     return [tarjeta(V.f,c,h("ol",{class:"orden"},[0,1,2].map(i=>h("li",{},h("button",{type:"button",class:i===c.verdad?"es":"","aria-label":`Respuesta ${i+1}: ${i===c.verdad?"la verdad":"vuestra trola. Tocar para poner aquí la verdad"}`,on:{click:()=>i!==c.verdad&&haz("orden",{n:i})}},h("b",{},String(i+1)),h("span",{},i===c.verdad?c.r:"Vuestra trola")))))),
       h("p",{class:"nota"},"Leedlas en este orden, con vuestras palabras. Para mover la verdad, tocad otro número."),
-      pie(boton("Ya está leído: que respondan",()=>haz("avotar")))];
+      pie(botonI("sigue","Ya está leído: que respondan",()=>haz("avotar")))];
   },
   votar(){
     const todos=V.votan.filter(v=>v.mio&&!v.ya), faltan=V.votan.filter(v=>!v.ya);
@@ -1870,41 +2108,50 @@ const ESCENAS={
       h("div",{class:"votan"},V.faltan.map(x=>h("div",{class:"voto hecho",style:cs(x.eqs.length>1?-1:x.eqs[0])},h("span",{},quienes(x)),h("span",{style:"border:0;padding:0"},x.n>=x.de?prep?"Listos":"Ya":prep?"Inventando…":x.n?`${x.n} de ${x.de}`:"Pensando…")))),
       V.i>0?h("div",{class:"hoja"},tablaClasi()):null,
       V.host&&pend.length?pie(muertos.length?h("p",{class:"ayuda",style:"text-align:center"},"No hay ningún móvil conectado de "+lista(muertos.map(nom))+"."):null,
-        muertos.length?boton("Seguir en este móvil",aqui(muertos)):boton(pend.length>1?"Sus móviles no responden: seguir aquí":"Su móvil no responde: seguir aquí",aqui(pend),"texto"),deshacer()):pie(deshacer())];
+        muertos.length?boton("Seguir en este móvil",aqui(muertos)):boton(pend.length>1?"Sus móviles no responden: seguir aquí":"Su móvil no responde: seguir aquí",aqui(pend),"texto")):null];
   },
-  revelar(){
-    const r=V.res, riv=r.vs.filter(v=>v.tipo==="rival"), pican=riv.filter(v=>!v.ac).length, liga=V.modo==="liga";
-    const sello=riv.length===1?(pican?"¡Ha colado!":"¡Pillados!"):pican===riv.length?"¡Ha colado a todos!":pican?`Han picado ${pican} de ${riv.length}`:"¡Pillados!";
-    const chip=n=>h("span",{class:"mas-menos "+(n>0?"sube":n<0?"baja":"")},signo(n));
-    const filas=r.vs.map(v=>h("li",{style:cs(v.eqs.length>1?-1:v.eqs[0])},h("span",{},quienes(v)+(v.tipo==="grada"&&v.eqs.length===1?" (grada)":""),h("small",{},`Respuesta ${v.op+1}`+(r.ops&&!v.ac?`: ${r.ops[v.op]}`:"")+(liga&&v.tipo==="grada"&&r.vs.length===2?`. ${signo(r.grada)} para ${nom(V.f)}`:""))),
-      h("span",{class:"fue"},h("span",{class:v.ac?"bien":"mal"},v.ac?"Acierto":"Han picado"),!liga?chip(r.p[v.eqs[0]]||0):null)));
-    const unaGrada=liga&&r.vs.filter(v=>v.tipo==="grada").length===1;
-    if(liga&&!unaGrada&&r.vs.some(v=>v.tipo==="grada")) filas.push(h("li",{style:cs(V.f)},h("span",{},nom(V.f),h("small",{},"Por la grada")),chip(r.grada)));
-    if(!liga) filas.unshift(h("li",{style:cs(V.f)},h("span",{},nom(V.f),h("small",{},"Farolean"+(r.cambios?`, con ${plural(-r.cambios,"cambio","cambios")} de pago`:""))),chip(r.p[V.f])));
-    const ultimo=V.i+1>=V.total, prox=V.prox[0];
-    const sig=liga?(V.s===0?V.otra?"Ver la otra tarjeta":"Ahora farolean "+nom(V.r):"Ver el resultado"):ultimo?"Ver el final":"Ahora farolean "+nom(prox.f);
-    return [h("h2",{class:"sello"},sello),h("div",{class:"tarjeta",style:cs(V.f)},pinta_(V.f),h("div",{class:"marco"},h("p",{class:"frase repaso"},V.pub.p),cajaVerdad(V.pub.r,`La verdad era el ${r.verdad+1}`),
-        r.dicha?h("p",{class:"contada"},"La han contado así: ",h("b",{},r.dicha)):null),pinta_(V.f)),h("ul",{class:"dijeron"},filas),
-      h("div",{class:"opina"},h("span",{},"¿Qué tal esta tarjeta?"),h("div",{role:"group","aria-label":"Opinión de la tarjeta"},TIPOS.map(([k,t])=>h("button",{type:"button","aria-pressed":String(V.miOp===k),on:{click:()=>haz("opina",{tipo:k})}},t+(V.op[k]>(V.miOp===k?1:0)?` (${V.op[k]})`:""))))),
-      pie(sigueQuien()?boton(sig,()=>haz("sigue")):h("p",{class:"ayuda",style:"text-align:center"},"Siguen los que juegan el encuentro."),deshacer())];
+  revelar(){                           // por turnos: qué ha pasado con esta tarjeta
+    const r=V.res, riv=r.vs.filter(v=>v.tipo==="rival"), pican=riv.filter(v=>!v.ac).length, liga=V.modo==="liga", mio=r.vs.find(v=>v.eqs.includes(V.yo));
+    const ultimo=V.i+1>=V.total, prox=V.prox[0], foto=h("div",{class:"tarjeta",style:cs(V.f)},pinta_(V.f),h("div",{class:"marco"},detalle(V.pub,r)),pinta_(V.f));
+    const sigue=t=>pie(sigueQuien()?botonI("sigue",t,()=>haz("sigue")):h("p",{class:"ayuda",style:"text-align:center"},"Siguen los que juegan el encuentro."));
+    const mia=mio&&mio.tipo==="grada"?h("p",{class:"vosotros "+(mio.ac?"bien":"mal")},ico(mio.ac?"si":"no"),"Vosotros, en la grada, habéis "+(mio.ac?"acertado.":"picado.")):null;
+    if(!liga){
+      const titulo=V.yo===V.f&&!V.solo?pican?`¡Han picado ${pican} de ${riv.length}!`:"¡Os han pillado!":mio&&!V.solo?mio.ac?"¡Habéis acertado!":"Habéis picado":pican===riv.length?"¡Ha colado a todos!":pican?`Han picado ${pican} de ${riv.length}`:"¡Pillados!";
+      const tile=(e,gana,ok,txt)=>h("div",{class:"mitad "+(gana>0?"gana":gana<0?"pierde":"tablas"),style:cs(e)},h("i",{class:"rayos"}),h("div",{class:"quien"},muneco("normal",e,"antes"),muneco(gana>0?"feliz":gana<0?"triste":"igual",e,"luego"),ok==null?null:h("b",{class:"marca-"+(ok?"si":"no")},ico(ok?"si":"no"))),h("strong",{},nom(e)),h("span",{class:"hizo"},txt),h("span",{class:"puntos"},signo(r.p[e]||0)));
+      return [h("h2",{class:"sello corto"},titulo),h("div",{class:"duelo muchos"},tile(V.f,pican*2>riv.length?1:pican?0:-1,null,"Farolean"+(r.cambios?" ("+r.cambios+" por cambios)":"")),riv.map(v=>tile(v.eqs[0],v.ac?1:-1,v.ac,v.ac?"Aciertan":"Pican"))),
+        foto,cajaOpina(r.id,V.op),sigue(ultimo?"Ver el final":"Ahora farolean "+nom(prox.f))];
+    }
+    const cuela=!riv[0].ac, soyYo=!V.solo&&V.yo>=0;
+    const titulo=soyYo&&V.yo===V.f?cuela?"¡Ha colado!":"¡Os han pillado!":soyYo&&V.yo===V.r?cuela?"Habéis picado":"¡Habéis acertado!":cuela?"¡Ha colado!":"¡Pillados!";
+    const lado=e=>e===V.f?{e,gana:cuela?1:-1,ok:null,txt:cuela?"Les ha colado":"Pillados"}:{e,gana:cuela?-1:1,ok:!cuela,txt:cuela?"Pican":"Aciertan"};
+    return [h("h2",{class:"sello corto"},titulo),mia,duelo(lado(V.a),lado(V.b)),foto,votos(r),cajaOpina(r.id,V.op),sigue(V.s===0?"Ahora farolean "+nom(V.r):"Ver el resultado")];
   },
-  resumen(){
-    const d=V.des, g=V.grada.length>0, cam=d.a.cambios||d.b.cambios, ultimo=V.i+1>=V.total, x=V.prox[0];
-    const fila=(t,k)=>h("tr",{},h("th",{scope:"row"},t),[d.a,d.b].map(q=>h("td",{},signo(q[k]))));
+  resumen(){                           // quién gana el encuentro; a la vez, es la única pantalla de resultados
+    const d=V.des, ultimo=V.i+1>=V.total, x=V.prox[0], [bAc,aAc]=V.hizo, soyYo=!V.solo&&(V.yo===V.a||V.yo===V.b), yoA=V.yo===V.a, ganaYo=soyYo&&d.gana===V.yo;
+    const mi=yoA?aAc:bAc, suyo=yoA?bAc:aAc, pierde=d.gana===V.a?V.b:V.a;
+    const titulo=d.gana<0?"¡Empate!":soyYo?ganaYo?"¡Habéis ganado!":"Habéis perdido":"¡Ganan "+nom(d.gana)+"!";
+    const frase=soyYo?mi&&!suyo?"Los habéis pillado y ellos han picado.":!mi&&suyo?"Habéis picado y a vosotros os han pillado.":mi?"Los habéis pillado, pero ellos a vosotros también.":"Habéis picado, pero ellos también."
+      :d.gana>=0?`Han pillado a ${nom(pierde)}, que han picado.`:aAc?"Se han pillado los dos.":"Han picado los dos.";
+    const det=q=>[q.base?`${q.base} por ${q.base===3?"ganar":"empatar"}`:"",q.grada?signo(q.grada)+" por la grada":"",q.cambios?signo(q.cambios)+" por cambios":""].filter(Boolean);
+    const lado=(q,ac,k)=>({e:q.e,gana:d.gana<0?0:d.gana===q.e?1:-1,ok:ac,txt:ac?"Aciertan":"Pican",pts:q.sumado,det:det(q),mas:V.dos?botonI("ojo","Su tarjeta",()=>verTarjeta(k),"su-tarjeta"):null});
     const corte=[d.a,d.b].filter(q=>q.sumado!==q.total);
-    return [h("h2",{class:"titular"},d.gana<0?"Empate":"Ganan "+nom(d.gana)),
-      h("div",{class:"hoja"},h("table",{class:"desglose"},h("thead",{},h("tr",{},h("td",{}),[d.a,d.b].map(q=>h("th",{scope:"col",style:cs(q.e)},nom(q.e),h("i"))))),
-        h("tbody",{},fila("Encuentro","base"),g&&fila("Grada","grada"),cam?fila("Cambios","cambios"):null),
-        h("tfoot",{},h("tr",{},h("th",{scope:"row"},"Total"),[d.a,d.b].map(q=>h("td",{},signo(q.total))))))),
+    const g=V.dos&&V.grada.includes(V.yo)&&!V.solo?V.dos.map(y=>y.res.vs.find(v=>v.tipo==="grada"&&v.eqs.includes(V.yo))).filter(Boolean):[], bien=g.filter(v=>v.ac).length;
+    return [d.gana>=0&&(!soyYo||ganaYo)?confeti(d.gana):null,h("h2",{class:"sello corto"},titulo),
+      g.length?h("p",{class:"vosotros "+(bien?"bien":"mal")},ico(bien?"si":"no"),`Vosotros, en la grada: ${bien} de ${g.length}.`):h("p",{class:"frase-r"},frase),duelo(lado(d.a,aAc,0),lado(d.b,bAc,1)),
       corte.length?h("p",{class:"ayuda"},lista(corte.map(q=>nom(q.e)))+(corte.length>1?" se quedan":" se queda")+" en 0: no se baja de ahí."):null,
       h("div",{class:"hoja"},tablaClasi()),
-      pie(sigueQuien()?boton(ultimo?"Ver el final":`${nom(x.a)} contra ${nom(x.b)}`,()=>haz("sigue")):h("p",{class:"ayuda",style:"text-align:center"},"Siguen los que juegan el encuentro."),deshacer())];
+      pie(sigueQuien()?h("div",{class:V.host&&!ultimo?"dos":""},V.host&&!ultimo?botonI("bandera","Acabar",acabar,"boton linea alto"):null,botonI("sigue",ultimo?"Ver el final":`${nom(x.a)} contra ${nom(x.b)}`,()=>haz("sigue"))):h("p",{class:"ayuda",style:"text-align:center"},"Siguen los que juegan el encuentro."))];
   },
   final(){
-    const t=clasificacion(V.eq,V.modo), g=t.filter(e=>e.pos===1), jugado=V.eq.some(e=>e.pj);
-    return [h("h2",{class:"sello",style:"margin-top:14px"},P.fin&&V.fase!=="final"?"Partida cerrada":!jugado?"Sin partidos":g.length>1?"¡Empate!":"¡Ganan "+g[0].n+"!"),
-      jugado&&g.length>1?h("p",{class:"nota"},lista(g.map(e=>e.n))+", iguales en todo."):null,h("div",{class:"hoja"},tablaClasi()),
-      pie(V.host?boton("Otra partida",otraPartida):null,boton(V.host?"Terminar":"Salir",salir,V.host?"texto":"boton"),V.host&&deshacer())];
+    const t=clasificacion(V.eq,V.modo), g=t.filter(e=>e.pos===1), jugado=V.eq.some(e=>e.pj), yo=!V.solo&&V.yo>=0?t.find(e=>e.i===V.yo):null, cerrada=P.fin&&V.fase!=="final", todos=g.length===t.length;
+    const gano=yo&&yo.pos===1, peor=t[t.length-1].pos;
+    const titulo=cerrada?"Partida cerrada":!jugado?"Sin partidos":g.length>1?gano?"¡Empate en cabeza!":"¡Empate!":gano?"¡Habéis ganado!":"¡Ganan "+g[0].n+"!";
+    const fig=e=>h("div",{class:"puesto"+(e.pos===1?" primero":""),style:cs(e.i)},muneco(!jugado||cerrada?"normal":e.pos===1?todos?"igual":"feliz":e.pos===peor?"triste":"igual",e.i),h("b",{},e.n),h("small",{},plural(e.pts,"punto","puntos")));
+    return [jugado&&!cerrada&&!todos&&(!yo||gano)?confeti(g[0].i):null,h("h2",{class:"sello",style:"margin-top:14px"},titulo),
+      jugado&&yo&&!gano&&!cerrada?h("p",{class:"frase-r"},`Vosotros habéis quedado ${["","primeros","segundos","terceros","cuartos","quintos","sextos"][yo.pos]}.`):null,
+      jugado&&g.length>1?h("p",{class:"nota"},lista(g.map(e=>e.n))+", iguales en todo."):null,
+      h("div",{class:"podio"},h("div",{class:"cima"},g.map(fig)),t.length>g.length?h("div",{class:"resto"},t.slice(g.length).map(fig)):null),h("div",{class:"hoja"},tablaClasi()),
+      pie(V.host?h("div",{class:"dos"},botonI("puerta","Terminar",salir,"boton linea alto"),botonI("otra","Otra partida",otraPartida)):botonI("puerta","Salir",salir))];
   }
 };
 /* Al entrar: crear un equipo o unirse a uno que ya está. Con la partida en marcha, solo lo segundo. */

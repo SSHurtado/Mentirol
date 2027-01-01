@@ -21,6 +21,7 @@
   "screenshots": [
     { "src": "iconos/pantalla-1.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Inicio" },
     { "src": "iconos/pantalla-2.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Tu tarjeta, con la verdad en secreto" },
-    { "src": "iconos/pantalla-3.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Los demás eligen cuál es la verdad" }
+    { "src": "iconos/pantalla-3.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Los demás eligen cuál es la verdad" },
+    { "src": "iconos/pantalla-4.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "¿Han picado o han acertado?" }
   ]
 }
